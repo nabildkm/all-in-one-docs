@@ -102,15 +102,10 @@ header {
   justify-content: space-between;
   gap: 12px;
   padding: 0 20px;
-  background: color-mix(in srgb, var(--bg) 96%, transparent);
-  backdrop-filter: saturate(180%) blur(10px);
-  -webkit-backdrop-filter: saturate(180%) blur(10px);
+  background: var(--bg);
   border-bottom: 1px solid var(--line);
 }
 
-@supports not (background: color-mix(in srgb, red 50%, blue)) {
-  header { background: var(--bg); }
-}
 
 .brand {
   display: inline-flex;
@@ -186,14 +181,23 @@ nav.side {
   position: sticky;
   top: var(--h);
   height: calc(100vh - var(--h));
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 0 14px;
+  border-right: 1px solid var(--line);
+}
+
+nav.side .navlist {
+  flex: 1 1 auto;
+  min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: 22px 14px 60px;
-  border-right: 1px solid var(--line);
+  padding-bottom: 48px;
   scrollbar-width: thin;
 }
 
-nav.side .search { position: sticky; top: 0; z-index: 2; background: var(--bg); padding: 2px 0 12px; margin: 0 0 4px; }
+nav.side .search { flex: none; padding: 22px 0 10px; margin: 0; }
 
 nav.side input {
   width: 100%;
