@@ -4,50 +4,106 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>All In One — Documentation</title>
+<meta name="description" content="Documentation for All In One, a Laravel multi-tool website: installation, the admin panel, and every tool, including the AI tools and the keys they need.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="images/logo.webp">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+<a class="skip" href="#introduction">Skip to content</a>
+
 <header>
-<a class="brand" href="#introduction"><img class="logo" src="images/logo.webp" alt="" width="36" height="36">All In One <small></small></a>  <button id="theme" aria-label="Toggle light and dark theme"></button>
+  <a class="brand" href="#introduction"><img class="logo" src="images/logo.webp" alt="" width="26" height="26">All In One <small>Documentation</small></a>
+  <div class="hgroup">
+    <button id="navbtn" aria-controls="nav" aria-expanded="false">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      Contents
+    </button>
+    <button id="theme" aria-label="Toggle light and dark theme"></button>
+  </div>
 </header>
 
 <div class="wrap">
-<nav class="side" aria-label="Documentation">
-  <input id="q" type="search" placeholder="Search docs…" aria-label="Search docs">
-  <h4>Get started</h4>
-  <a href="#introduction">Introduction</a>
-  <a href="#requirements">Requirements</a>
-  <a href="#free-installation">Free installation</a>
-  <a href="#installation">Installation wizard</a>
+<nav class="side" id="nav" aria-label="Documentation">
+  <div class="search"><input id="q" type="search" placeholder="Search docs…" aria-label="Search docs" autocomplete="off"></div>
 
-  
-  <h4>Admin panel</h4>
-  <a href="#admin">Dashboard &amp; login</a>
+  <div class="grp">
+    <h4>Get started</h4>
+    <a href="#introduction">Introduction</a>
+    <a href="#requirements">Requirements</a>
+    <a href="#free-installation">Free installation</a>
+    <a href="#installation">Installation wizard</a>
+  </div>
 
-  <a href="#content">Blog &amp; pages</a>
-  <a href="#users">Users</a>
-  <a href="#settings">Settings</a>
-  <a href="#ads">Ads &amp; ads.txt</a>
-  <a href="#scripts">Custom scripts</a>
-  <h4>Tools</h4>
-  <a href="#link-shortener">Link shortener</a>
-  <a href="#qr-generator">QR code generator</a>
-  <a href="#image-tools">Image tools</a>
-  <a href="#temp-email">Temp email</a>
-  <a href="#connect-domain">Connect a domain</a>
-  <h4>Reference</h4>
-  <a href="#routes">Routes</a>
+  <div class="grp">
+    <h4>Admin panel</h4>
+    <a href="#admin">Dashboard &amp; login</a>
+    <a href="#content">Blog &amp; pages</a>
+    <a href="#users">Users</a>
+    <a href="#settings">Settings</a>
+    <a href="#ads">Ads &amp; ads.txt</a>
+    <a href="#scripts">Custom scripts</a>
+  </div>
 
-  <a href="#support">Support</a>
+  <div class="grp">
+    <h4>Tools</h4>
+    <a href="#tools">All tools</a>
+    <a href="#api-keys">API keys &amp; costs</a>
+
+    <a class="glabel" href="#ai-text-tools">AI text tools</a>
+    <a href="#tool-ai-chat">AI Chat</a>
+    <a href="#tool-ai-writer">AI Writer</a>
+    <a href="#tool-summarizer">Summarizer</a>
+    <a href="#tool-translate">Translate</a>
+    <a href="#tool-grammar-checker">Grammar Checker</a>
+    <a href="#tool-meta-description">SEO Meta Generator</a>
+    <a href="#tool-email-writer">Email Writer</a>
+    <a href="#tool-social-captions">Social Captions</a>
+    <a href="#tool-resume-letter">Resume + Cover Letter</a>
+    <a href="#tool-prompt-enhancer">Prompt Enhancer</a>
+    <a href="#tool-ai-code">AI Code Assistant</a>
+
+    <a class="glabel" href="#ai-files-voice">AI files and voice</a>
+    <a href="#tool-pdf-chat">PDF Chat</a>
+    <a href="#tool-ocr">Image to Text</a>
+    <a href="#tool-image-to-prompt">Image to Prompt</a>
+    <a href="#tool-text-to-voice">Text to Voice</a>
+
+    <a class="glabel" href="#ai-image-tools">AI image tools</a>
+    <a href="#tool-ai-image">AI Image Generator</a>
+    <a href="#tool-image-upscaler">AI Image Upscaler</a>
+    <a href="#tool-background-remover">Background Remover</a>
+
+    <a class="glabel" href="#more-tools">More tools</a>
+    <a href="#tool-youtube-transcript">YouTube Transcript</a>
+    <a href="#link-shortener">Link shortener</a>
+    <a href="#qr-generator">QR code generator</a>
+    <a href="#image-tools">Image tools</a>
+  </div>
+
+  <div class="grp">
+    <h4>Email</h4>
+    <a href="#temp-email">Temp email</a>
+    <a href="#connect-domain">Connect a domain</a>
+  </div>
+
+  <div class="grp">
+    <h4>Reference</h4>
+    <a href="#routes">Routes</a>
+    <a href="#support">Support</a>
+  </div>
 </nav>
 
-<main>
-<section id="introduction">
+<main id="main">
+
+<section id="introduction" data-group="start">
   <h1>All In One</h1>
-  <p class="lead">A multi-tool website built with Laravel. Visitors use link shortening, QR codes, image tools and disposable email with no signup. You manage everything from one admin panel.</p>
+  <p class="lead">A multi-tool website built with Laravel. Visitors use link shortening, QR codes, image tools, AI writing tools and disposable email with no signup. You manage everything from one admin panel.</p>
   <h3>Main features</h3>
   <ul>
-    <li><b>4 tool groups:</b> Link Shortener, QR Code Generator, Image Tools, Temp Email.</li>
+    <li><b>22 tools</b> in the tools list. Each one has its own page and its own on/off switch.</li>
+    <li><b>AI tools</b> for writing, translation, PDFs, images and speech. Most need a key, and the ones that do not work on a fresh install.</li>
+    <li><b>Everyday tools</b> that need no key and no account: link shortener, QR codes, image tools.</li>
     <li><b>Tool manager:</b> enable, disable, edit and reorder each tool.</li>
     <li><b>Blog and custom pages</b> for SEO and legal content.</li>
     <li><b>Ads management</b> and an editable <code>ads.txt</code>.</li>
@@ -57,22 +113,22 @@
   </ul>
 </section>
 
-<section id="requirements">
+<section id="requirements" data-group="start">
   <h2>Requirements</h2>
-  <table>
-    <tr><th>Item</th><th>Specification</th></tr>
+  <div class="tw"><table>
+    <thead><tr><th>Item</th><th>Specification</th></tr></thead>
+    <tbody>
     <tr><td>Framework</td><td>Laravel 13</td></tr>
     <tr><td>Backend</td><td>PHP 8.3 or higher</td></tr>
     <tr><td>Frontend</td><td>Blade + Tailwind CSS</td></tr>
     <tr><td>Database</td><td>MySQL</td></tr>
     <tr><td>Installation</td><td>Web installation wizard</td></tr>
     <tr><td>Hosting</td><td>Shared hosting compatible</td></tr>
-  </table>
- 
-  
+    </tbody>
+  </table></div>
 </section>
 
-<section id="free-installation">
+<section id="free-installation" data-group="start">
   <h2>Free installation</h2>
   <div class="free">
     <h3>We install it for you. Free.</h3>
@@ -87,7 +143,7 @@
   <div class="note"><b>Tip</b>Create a temporary access account for us and delete it after installation.</div>
 </section>
 
-<section id="installation">
+<section id="installation" data-group="start">
   <h2>Installation wizard</h2>
   <p>To install it yourself, upload the files and open <code>https://yourdomain.com/install</code>.</p>
   <ol class="steps">
@@ -98,33 +154,27 @@
     <li><b>Setup step</b> (<code>/install/setup</code>). Enter site name and the admin account details, then run the install.</li>
     <li><b>Finish</b> (<code>/install/finish</code>). Log in to the admin panel.</li>
   </ol>
-
 </section>
 
-
-
-<section id="admin">
+<section id="admin" data-group="admin">
   <h2>Dashboard and login</h2>
   <p>The admin area lives under <code>/admin</code>. After you log in, <code>/admin/dashboard</code> shows an overview of your site.</p>
   <p>Use the search box in the admin panel to find content quickly. Update your name, email and password from <b>Profile</b>.</p>
 </section>
 
-
-
-
-<section id="content">
+<section id="content" data-group="admin">
   <h2>Blog and pages</h2>
   <p><b>Posts</b> power the public blog at <code>/blog</code>. Each post has its own address at <code>/blog/your-slug</code>.</p>
   <p><b>Pages</b> are static pages such as Terms of Use or Privacy Policy. They appear at <code>/page/your-slug</code>.</p>
   <p>Both support create, edit and delete from the admin panel.</p>
 </section>
 
-<section id="users">
+<section id="users" data-group="admin">
   <h2>Users</h2>
-  <p>Create, view and delete admin users from <b>Users</b>. Use strong passwords </p>
+  <p>Create, view and delete admin users from <b>Users</b>. Use strong passwords.</p>
 </section>
 
-<section id="settings">
+<section id="settings" data-group="admin">
   <h2>Settings</h2>
   <p>Site settings are grouped into tabs: <b>General</b>, <b>SEO</b>, <b>Social links</b>, <b>Tools</b>, <b>Email (SMTP)</b> and <b>Donation</b>. Each tab has its own <b>Save changes</b> button, so save each group separately before you switch to another tab.</p>
 
@@ -138,7 +188,7 @@
   <p>Add the full URL of each social profile. Leave a field empty to hide that link from the footer.</p>
 
   <h3>Tools</h3>
-  <p>Tick or untick a tool to enable or disable it on your site: Link Shortener, QR Code Generator, Image Tools and Temp Email.</p>
+  <p>Tick or untick a tool to enable or disable it on your site: Link Shortener, QR Code Generator, Image Tools and Temp Email. The AI tools have their own switches in the same place, under <b>Admin → Tools</b>.</p>
 
   <h3>Donation</h3>
   <p>Paste your Ko-fi link. Leave the field empty to hide the donation button in the header and the text in the footer.</p>
@@ -146,8 +196,9 @@
   <h3>Email (SMTP)</h3>
   <p>The <b>Email (SMTP)</b> tab lets your site send emails (contact form messages, notifications). Without these settings, the contact form cannot send anything.</p>
 
-  <table>
-    <tr><th>Field</th><th>What to enter</th></tr>
+  <div class="tw"><table>
+    <thead><tr><th>Field</th><th>What to enter</th></tr></thead>
+    <tbody>
     <tr><td>SMTP host</td><td>The mail server of your provider, for example <code>smtp.gmail.com</code></td></tr>
     <tr><td>Port</td><td><code>587</code> for TLS, or <code>465</code> for SSL</td></tr>
     <tr><td>Username</td><td>Your full email address</td></tr>
@@ -155,12 +206,13 @@
     <tr><td>Encryption</td><td><b>TLS</b> with port 587, or <b>SSL</b> with port 465</td></tr>
     <tr><td>From address</td><td>The sender address shown to the reader</td></tr>
     <tr><td>From name</td><td>The sender name shown to the reader</td></tr>
-  </table>
+    </tbody>
+  </table></div>
   <p>After you save, the password is stored and the field shows a "Saved" hint. Leave the password field empty on later saves to keep the current password.</p>
 
   <h4>Option A. Connect with Gmail (App Password)</h4>
   <p>Gmail does not accept your normal password for SMTP. You must create an <b>App Password</b>.</p>
-  <ol>
+  <ol class="steps">
     <li>Open your Google Account at <code>myaccount.google.com</code> and go to <b>Security</b>.</li>
     <li>Under <b>How you sign in to Google</b>, turn on <b>2-Step Verification</b>. App Passwords are not available without it.</li>
     <li>Go to <code>myaccount.google.com/apppasswords</code>, or search for <b>App passwords</b> in the search bar of your Google Account.</li>
@@ -168,8 +220,9 @@
     <li>Google shows a 16-character password. Copy it now, because you cannot see it again. Remove the spaces when you paste it.</li>
     <li>Go to <b>Settings → Email (SMTP)</b> and fill in the form:</li>
   </ol>
-  <table>
-    <tr><th>Field</th><th>Value</th></tr>
+  <div class="tw"><table>
+    <thead><tr><th>Field</th><th>Value</th></tr></thead>
+    <tbody>
     <tr><td>SMTP host</td><td><code>smtp.gmail.com</code></td></tr>
     <tr><td>Port</td><td><code>587</code></td></tr>
     <tr><td>Username</td><td><code>yourname@gmail.com</code></td></tr>
@@ -177,21 +230,24 @@
     <tr><td>Encryption</td><td>TLS</td></tr>
     <tr><td>From address</td><td><code>yourname@gmail.com</code></td></tr>
     <tr><td>From name</td><td>Your site name</td></tr>
-  </table>
+    </tbody>
+  </table></div>
   <p>Click <b>Save changes</b>. Gmail only sends mail from the account itself, so keep the From address the same as the username.</p>
 
   <h4>Option B. Connect with your own domain mailbox</h4>
   <p>If you created a mailbox on your hosting (for example <code>contact@yourdomain.com</code>), use the details from your hosting panel. The usual values are:</p>
-  <table>
-    <tr><th>Field</th><th>Value</th></tr>
+  <div class="tw"><table>
+    <thead><tr><th>Field</th><th>Value</th></tr></thead>
+    <tbody>
     <tr><td>SMTP host</td><td><code>mail.yourdomain.com</code></td></tr>
     <tr><td>Port</td><td><code>587</code> (TLS) or <code>465</code> (SSL)</td></tr>
     <tr><td>Username</td><td><code>contact@yourdomain.com</code></td></tr>
     <tr><td>Password</td><td>The mailbox password</td></tr>
-  </table>
+    </tbody>
+  </table></div>
 
   <h4>Send a test email</h4>
-  <ol>
+  <ol class="steps">
     <li>Click <b>Save changes</b> first. The test uses the saved settings, not the values still in the form.</li>
     <li>In the <b>Send test email</b> box, type an address you can read and click <b>Send test</b>.</li>
     <li>A green message means the settings work. Check the inbox, and the spam folder too.</li>
@@ -202,11 +258,11 @@
     <li><b>Authentication failed.</b> With Gmail, you used your normal password instead of an App Password, or 2-Step Verification is off. Create a new App Password and paste it without spaces.</li>
     <li><b>Connection timed out.</b> The port is blocked by your server. Try <code>465</code> with SSL instead of <code>587</code> with TLS, and ask your host if outgoing SMTP is allowed.</li>
     <li><b>Encryption mismatch.</b> Port <code>587</code> goes with TLS, and port <code>465</code> goes with SSL. Do not mix them.</li>
-    <li><b>Email goes to spam.</b> Make sure the SPF record from <a href="#dns">Step 2</a> is added to your domain, and that the From address uses your own domain.</li>
+    <li><b>Email goes to spam.</b> Make sure the SPF record from <a href="#connect-domain">Step 2</a> is added to your domain, and that the From address uses your own domain.</li>
   </ul>
 </section>
 
-<section id="ads">
+<section id="ads" data-group="admin">
   <h2>Ads and ads.txt</h2>
   <p>The <b>Ads</b> page lets you show ads on your site and earn from them. You can add, edit, delete, pause and resume ads without touching any code. You can also manage your <code>ads.txt</code> file from the same page.</p>
 
@@ -242,21 +298,23 @@
   <p>If you change an ad from <b>Image</b> to <b>Code</b> (or the other way), the old content is removed.</p>
 
   <h3>Where ads can appear</h3>
-  <table>
-    <tr><th>Group</th><th>Place</th><th>Where it shows</th><th>Best size</th></tr>
-    <tr><td rowspan="2">All pages</td><td>Top</td><td>Under the header, on every page</td><td>728x90</td></tr>
-    <tr><td>Bottom</td><td>Before the footer, on every page</td><td>728x90</td></tr>
-    <tr><td rowspan="2">Tool pages</td><td>Below the result</td><td>Right after the tool output (usually the best earner)</td><td>728x90 or 336x280</td></tr>
-    <tr><td>Middle</td><td>Between "How it works" and the FAQ</td><td>728x90</td></tr>
-    <tr><td rowspan="2">Blog list</td><td>Top</td><td>Under the blog title</td><td>728x90</td></tr>
-    <tr><td>Between posts</td><td>After the 3rd post in the list</td><td>728x90</td></tr>
-    <tr><td rowspan="3">Single post</td><td>Above the article</td><td>Before the post content</td><td>728x90</td></tr>
-    <tr><td>Inside the article</td><td>After the 2nd paragraph</td><td>336x280</td></tr>
-    <tr><td>Below the article</td><td>After the post content</td><td>728x90</td></tr>
-    <tr><td rowspan="3">Static pages</td><td>Top</td><td>Between the page title and the content</td><td>728x90</td></tr>
-    <tr><td>Inside the content</td><td>After the 2nd paragraph</td><td>336x280</td></tr>
-    <tr><td>Bottom</td><td>Below the content</td><td>728x90</td></tr>
-  </table>
+  <div class="tw"><table>
+    <thead><tr><th>Group</th><th>Place</th><th>Where it shows</th><th>Best size</th></tr></thead>
+    <tbody>
+    <tr><td>All pages</td><td>Top</td><td>Under the header, on every page</td><td>728x90</td></tr>
+    <tr><td>All pages</td><td>Bottom</td><td>Before the footer, on every page</td><td>728x90</td></tr>
+    <tr><td>Tool pages</td><td>Below the result</td><td>Right after the tool output (usually the best earner)</td><td>728x90 or 336x280</td></tr>
+    <tr><td>Tool pages</td><td>Middle</td><td>Between "How it works" and the FAQ</td><td>728x90</td></tr>
+    <tr><td>Blog list</td><td>Top</td><td>Under the blog title</td><td>728x90</td></tr>
+    <tr><td>Blog list</td><td>Between posts</td><td>After the 3rd post in the list</td><td>728x90</td></tr>
+    <tr><td>Single post</td><td>Above the article</td><td>Before the post content</td><td>728x90</td></tr>
+    <tr><td>Single post</td><td>Inside the article</td><td>After the 2nd paragraph</td><td>336x280</td></tr>
+    <tr><td>Single post</td><td>Below the article</td><td>After the post content</td><td>728x90</td></tr>
+    <tr><td>Static pages</td><td>Top</td><td>Between the page title and the content</td><td>728x90</td></tr>
+    <tr><td>Static pages</td><td>Inside the content</td><td>After the 2nd paragraph</td><td>336x280</td></tr>
+    <tr><td>Static pages</td><td>Bottom</td><td>Below the content</td><td>728x90</td></tr>
+    </tbody>
+  </table></div>
   <p>You can create several ads for the same place. If more than one is active, the site shows <b>one of them at random</b> each time the page loads. This is useful to rotate sponsors or to test which ad earns more.</p>
 
   <h3>Edit, pause and delete</h3>
@@ -275,31 +333,438 @@
     <li>Open <code>yourwebsite.com/ads.txt</code> in your browser. You should see your text as plain text.</li>
   </ol>
   <p>Ad networks can take a few hours to a few days to notice the file.</p>
-
-
-  
 </section>
 
-<section id="scripts">
+<section id="scripts" data-group="admin">
   <h2>Custom scripts</h2>
   <p>Add tracking or widget code, for example Google Analytics, without touching template files. Save it under <b>Custom scripts</b>.</p>
 </section>
 
-<section id="link-shortener">
+<section id="tools" data-group="tools">
+  <h2>All tools</h2>
+  <p class="lead-sm">The tools list holds 22 tools. Each one has its own page, its own card on the home page and its own on/off switch in <b>Admin → Tools</b>.</p>
+  <p>A tool you switch off disappears from the site, and its address returns your 404 page. That lets you start with a few tools and add the rest later, or hide the ones you have no key for.</p>
+  <p>The badge on each card tells you the one thing that decides whether a tool works on a fresh install: <span class="tag k">Key</span> means it needs an API key, <span class="tag n">No key</span> means it works straight away.</p>
+
+  <ul class="cards">
+    <li><a href="#tool-ai-chat"><span class="name">AI Chat <span class="tag k">Key</span></span><span class="desc">A conversation with the model.</span></a></li>
+    <li><a href="#tool-ai-writer"><span class="name">AI Writer <span class="tag k">Key</span></span><span class="desc">A short brief in, finished prose out.</span></a></li>
+    <li><a href="#tool-summarizer"><span class="name">Summarizer <span class="tag k">Key</span></span><span class="desc">A long article in, a shorter one out.</span></a></li>
+    <li><a href="#tool-translate"><span class="name">Translate <span class="tag k">Key</span></span><span class="desc">Eight target languages.</span></a></li>
+    <li><a href="#tool-grammar-checker"><span class="name">Grammar Checker <span class="tag k">Key</span></span><span class="desc">Fix, rewrite, shorten or formalise.</span></a></li>
+    <li><a href="#tool-meta-description"><span class="name">SEO Meta <span class="tag k">Key</span></span><span class="desc">A page title and a meta description.</span></a></li>
+    <li><a href="#tool-email-writer"><span class="name">Email Writer <span class="tag k">Key</span></span><span class="desc">A subject line and a body.</span></a></li>
+    <li><a href="#tool-social-captions"><span class="name">Social Captions <span class="tag k">Key</span></span><span class="desc">Captions and hashtags for a post.</span></a></li>
+    <li><a href="#tool-resume-letter"><span class="name">Resume + Letter <span class="tag k">Key</span></span><span class="desc">A CV section and a cover letter.</span></a></li>
+    <li><a href="#tool-prompt-enhancer"><span class="name">Prompt Enhancer <span class="tag k">Key</span></span><span class="desc">A rough prompt, made sharper.</span></a></li>
+    <li><a href="#tool-ai-code"><span class="name">AI Code <span class="tag k">Key</span></span><span class="desc">Explain, fix or write code.</span></a></li>
+    <li><a href="#tool-pdf-chat"><span class="name">PDF Chat <span class="tag k">Key</span></span><span class="desc">Upload a PDF, then ask questions.</span></a></li>
+    <li><a href="#tool-ocr"><span class="name">Image to Text <span class="tag k">Key</span></span><span class="desc">Read the text in an image.</span></a></li>
+    <li><a href="#tool-image-to-prompt"><span class="name">Image to Prompt <span class="tag k">Key</span></span><span class="desc">A prompt that would recreate an image.</span></a></li>
+    <li><a href="#tool-text-to-voice"><span class="name">Text to Voice <span class="tag k">Key</span></span><span class="desc">Type text, download an MP3.</span></a></li>
+    <li><a href="#tool-ai-image"><span class="name">AI Image <span class="tag n">No key</span></span><span class="desc">A prompt in, an image out.</span></a></li>
+    <li><a href="#tool-image-upscaler"><span class="name">Image Upscaler <span class="tag k">Key</span></span><span class="desc">Enlarge and sharpen an image.</span></a></li>
+    <li><a href="#tool-background-remover"><span class="name">Background Remover <span class="tag k">Key</span></span><span class="desc">A transparent PNG of the subject.</span></a></li>
+    <li><a href="#tool-youtube-transcript"><span class="name">YouTube Transcript <span class="tag k">Key</span></span><span class="desc">A video link in, text out.</span></a></li>
+    <li><a href="#link-shortener"><span class="name">Link shortener <span class="tag n">No key</span></span><span class="desc">Short links on your own domain.</span></a></li>
+    <li><a href="#qr-generator"><span class="name">QR codes <span class="tag n">No key</span></span><span class="desc">SVG or PNG, made on your server.</span></a></li>
+    <li><a href="#image-tools"><span class="name">Image tools <span class="tag n">No key</span></span><span class="desc">Ten image edits in the browser.</span></a></li>
+  </ul>
+
+  <h3>Which tools need a key</h3>
+  <p>18 of the 22 tools need a key. Four work with no key and no account: AI Image Generator, Link Shortener, QR Code Generator and Image Resizer.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Tool</th><th>Needs a key</th><th>Which provider</th></tr></thead>
+    <tbody>
+    <tr><td>AI Chat</td><td>Yes</td><td>Gemini, OpenRouter, OpenAI or Anthropic</td></tr>
+    <tr><td>AI Writer</td><td>Yes</td><td>Same</td></tr>
+    <tr><td>Summarizer</td><td>Yes</td><td>Same</td></tr>
+    <tr><td>Translate</td><td>Yes</td><td>Same</td></tr>
+    <tr><td>Grammar Checker</td><td>Yes</td><td>Same</td></tr>
+    <tr><td>SEO Meta Generator</td><td>Yes</td><td>Same</td></tr>
+    <tr><td>Email Writer</td><td>Yes</td><td>Same</td></tr>
+    <tr><td>Social Captions</td><td>Yes</td><td>Same</td></tr>
+    <tr><td>Resume + Cover Letter</td><td>Yes</td><td>Same</td></tr>
+    <tr><td>Prompt Enhancer</td><td>Yes</td><td>Same</td></tr>
+    <tr><td>AI Code Assistant</td><td>Yes</td><td>Same</td></tr>
+    <tr><td>PDF Chat</td><td>Yes</td><td>Same, plus local PDF parsing</td></tr>
+    <tr><td>Image to Text (OCR)</td><td>Yes</td><td>A vision model: Gemini, OpenRouter, OpenAI or Anthropic</td></tr>
+    <tr><td>Image to Prompt</td><td>Yes</td><td>A vision model: same list</td></tr>
+    <tr><td>Text to Voice</td><td>Yes</td><td>Gemini or OpenAI (speech models)</td></tr>
+    <tr><td>AI Image Generator</td><td>No</td><td>Falls back to Pollinations, which is free. OpenAI or Stability if you add one</td></tr>
+    <tr><td>AI Image Upscaler</td><td><b>Yes</b></td><td>iLoveAPI public key (free tier), or Stability</td></tr>
+    <tr><td>Background Remover</td><td><b>Yes</b></td><td>iLoveAPI public key (free tier)</td></tr>
+    <tr><td>YouTube Transcript</td><td>Yes</td><td>Supadata only</td></tr>
+    <tr><td>Link Shortener</td><td><b>No</b></td><td>Runs on your server</td></tr>
+    <tr><td>QR Code Generator</td><td><b>No</b></td><td>Runs on your server</td></tr>
+    <tr><td>Image Resizer</td><td><b>No</b></td><td>Runs in the browser</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note"><b>Why the split matters</b><p>The site is a working tool site with no paid API at all. The AI tools switch on when you add a key, and the pages that need one say so plainly instead of pretending.</p></div>
+</section>
+
+<section id="api-keys" data-group="tools">
+  <h2>API keys and what it costs</h2>
+  <p class="lead-sm">You do not need all seven keys. Each tool falls back to any provider you do have, so one key turns on most of the site.</p>
+
+  <h3>The seven keys</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Provider</th><th>Used by</th><th>Where to get a key</th></tr></thead>
+    <tbody>
+    <tr><td><b>Google Gemini</b></td><td>The text tools, OCR, Image to Prompt, Text to Voice, PDF Chat</td><td><a href="https://aistudio.google.com/apikey">aistudio.google.com/apikey</a></td></tr>
+    <tr><td><b>OpenRouter</b></td><td>The text tools, OCR, Image to Prompt</td><td><a href="https://openrouter.ai/keys">openrouter.ai/keys</a></td></tr>
+    <tr><td><b>OpenAI</b></td><td>The text tools, AI Image, Text to Voice, OCR</td><td><a href="https://platform.openai.com/api-keys">platform.openai.com/api-keys</a></td></tr>
+    <tr><td><b>Anthropic</b></td><td>The text tools, OCR</td><td><a href="https://console.anthropic.com">console.anthropic.com</a></td></tr>
+    <tr><td><b>Stability AI</b></td><td>AI Image Generator, Image Upscaler</td><td><a href="https://platform.stability.ai/account/keys">platform.stability.ai</a></td></tr>
+    <tr><td><b>iLoveAPI</b></td><td>Background Remover, Image Upscaler</td><td><a href="https://www.iloveapi.com">iloveapi.com</a></td></tr>
+    <tr><td><b>Supadata</b></td><td>YouTube Transcript, and nothing else</td><td><a href="https://supadata.ai">supadata.ai</a></td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Add a key</h3>
+  <ol class="steps">
+    <li>Open <b>AI Settings</b> in the admin panel. All seven keys live on this one screen.</li>
+    <li>Paste the key into its provider field and click <b>Save</b>.</li>
+    <li>Click <b>Test</b>. A green tick means the key works and the model list loaded.</li>
+  </ol>
+  <p>Keys are stored in the database, not in <code>.env</code>. You paste each key once and the tools that can use it pick it up.</p>
+
+  <h3>Choose the provider per tool</h3>
+  <p>Under each tool's card on the same screen you pick the provider, the model and the mode. Leave the mode on <b>Auto</b> unless you have a reason: adding a second key then never breaks the first tool, and removing a key falls through to the next provider instead of failing.</p>
+
+  <h3>What happens when no key is set</h3>
+  <p>The tool page still loads. When a visitor submits, they get a clear message that the tool is not set up yet, not a crash. Add the key and the same page starts working, with no deploy.</p>
+
+  <h3>What it costs to run</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Group</th><th>Key needed</th><th>Free to run?</th></tr></thead>
+    <tbody>
+    <tr><td>Link Shortener, QR Code Generator, Image Resizer</td><td>None</td><td>Yes, unlimited, no third party</td></tr>
+    <tr><td>The 11 text tools</td><td>Gemini, OpenRouter, OpenAI or Anthropic</td><td>Yes, on Gemini or the OpenRouter free models</td></tr>
+    <tr><td>Image to Text, Image to Prompt</td><td>Same list, vision model</td><td>Yes, on the same free models</td></tr>
+    <tr><td>Text to Voice</td><td>Gemini or OpenAI</td><td>Partly: the Gemini free tier covers light use</td></tr>
+    <tr><td>AI Image Generator</td><td>None needed</td><td>Yes, unlimited on the Pollinations fallback</td></tr>
+    <tr><td>AI Image Upscaler</td><td>iLoveAPI</td><td>Yes: 2,500 credits a month</td></tr>
+    <tr><td>Background Remover</td><td>iLoveAPI</td><td>Yes: the same 2,500 credits a month</td></tr>
+    <tr><td>YouTube Transcript</td><td>Supadata</td><td>Yes: 100 transcripts a month</td></tr>
+    </tbody>
+  </table></div>
+
+  <p>One line per provider on the free tier:</p>
+  <ul>
+    <li><b>Gemini.</b> Free tier with per-minute and per-day limits. The app works on it. A busy site eventually needs a paid key.</li>
+    <li><b>OpenRouter.</b> Free models, capped at 50 requests a day on the free plan. The cheapest way to run the text tools at low volume.</li>
+    <li><b>OpenAI.</b> No free tier for the API. You add credit and it is spent per token and per image.</li>
+    <li><b>Stability.</b> Bills in credits, where 1 credit is $0.01. New accounts get 25 free credits.</li>
+    <li><b>iLoveAPI.</b> Free plan: 2,500 credits a month, and removing a background costs one credit.</li>
+    <li><b>Supadata.</b> Free plan: 100 credits a month, which is 100 transcripts.</li>
+  </ul>
+  <div class="note"><b>These numbers move</b><p>The free-tier numbers above were checked in December 2026 on the providers' own pricing pages. Providers change limits without notice, so check the pricing page before you promise a monthly cost.</p></div>
+</section>
+
+<section id="ai-text-tools" data-group="text">
+  <h2>AI text tools</h2>
+  <p class="lead-sm">Eleven tools that share one engine. Each one has its own settings card, its own prompt and its own input limit.</p>
+  <p>Every one of them needs an AI key: Gemini, OpenRouter, OpenAI or Anthropic. All eleven work with a single Gemini key. Your provider bills each request, and the site adds nothing.</p>
+</section>
+
+<section id="tool-ai-chat" class="tool" data-group="text">
+  <h2>AI Chat</h2>
+  <p class="lead-sm">A conversation with the model, on your own page.</p>
+  <p>Each message sends the whole conversation, so a follow-up like "make it shorter" works. Answers stream into the page as they arrive.</p>
+  <div class="facts">
+    <div><b>Needs</b><span>An AI key: Gemini, OpenRouter, OpenAI or Anthropic.</span></div>
+    <div><b>Limit</b><span>4,000 characters per message.</span></div>
+    <div><b>Cost</b><span>Billed by your provider per request. Nothing extra from the site.</span></div>
+  </div>
+  <p class="muted">It does not remember the conversation after a page reload, and it cannot browse the web or read files.</p>
+  <a class="back" href="#tools">↑ All tools</a>
+</section>
+
+<section id="tool-ai-writer" class="tool" data-group="text">
+  <h2>AI Writer</h2>
+  <p class="lead-sm">A short brief and a tone in, finished prose out.</p>
+  <p>You write what you want, pick a tone, and copy the result into your editor. The five tones are friendly, professional, casual, persuasive and neutral.</p>
+  <div class="facts">
+    <div><b>Needs</b><span>An AI key: Gemini, OpenRouter, OpenAI or Anthropic.</span></div>
+    <div><b>Limit</b><span>4,000 characters of brief.</span></div>
+    <div><b>Cost</b><span>Billed by your provider per request.</span></div>
+  </div>
+  <p class="muted">It does not fact-check what it writes, and it does not save drafts. Copy the text before you leave the page.</p>
+  <a class="back" href="#tools">↑ All tools</a>
+</section>
+
+<section id="tool-summarizer" class="tool" data-group="text">
+  <h2>Summarizer</h2>
+  <p class="lead-sm">Paste a long article, get a shorter one.</p>
+  <p>Three lengths: short (3 bullets), medium (a paragraph), detailed (about 10 bullets). It takes the longest input in the app.</p>
+  <div class="facts">
+    <div><b>Needs</b><span>An AI key: Gemini, OpenRouter, OpenAI or Anthropic.</span></div>
+    <div><b>Limit</b><span>12,000 characters, the largest text limit in the app.</span></div>
+    <div><b>Cost</b><span>Billed by your provider per request.</span></div>
+  </div>
+  <p class="muted">It does not fetch a URL for you, so paste the text itself. It summarises what you give it and cannot check whether that text is accurate.</p>
+  <a class="back" href="#tools">↑ All tools</a>
+</section>
+
+<section id="tool-translate" class="tool" data-group="text">
+  <h2>Translate</h2>
+  <p class="lead-sm">Text in one language, out in another.</p>
+  <p>Eight target languages out of the box: Arabic, English, French, Spanish, German, Italian, Portuguese and Turkish. It returns only the translation, with no commentary.</p>
+  <div class="facts">
+    <div><b>Needs</b><span>An AI key: Gemini, OpenRouter, OpenAI or Anthropic.</span></div>
+    <div><b>Limit</b><span>6,000 characters.</span></div>
+    <div><b>Cost</b><span>Billed by your provider per request.</span></div>
+  </div>
+  <p class="muted">It does not detect the source language for you, so pick the direction. It is a model translation, not a certified one.</p>
+  <a class="back" href="#tools">↑ All tools</a>
+</section>
+
+<section id="tool-grammar-checker" class="tool" data-group="text">
+  <h2>Grammar Checker</h2>
+  <p class="lead-sm">Fix, rewrite, shorten or formalise a piece of text.</p>
+  <p>Four modes: fix grammar and spelling, rewrite in other words, make it shorter, make it more formal. The corrected text comes back ready to copy.</p>
+  <div class="facts">
+    <div><b>Needs</b><span>An AI key: Gemini, OpenRouter, OpenAI or Anthropic.</span></div>
+    <div><b>Limit</b><span>6,000 characters.</span></div>
+    <div><b>Cost</b><span>Billed by your provider per request.</span></div>
+  </div>
+  <p class="muted">It does not show a diff of what it changed, and it does not keep your original.</p>
+  <a class="back" href="#tools">↑ All tools</a>
+</section>
+
+<section id="tool-meta-description" class="tool" data-group="text">
+  <h2>SEO Meta Generator</h2>
+  <p class="lead-sm">A page title and a meta description for a topic.</p>
+  <p>It writes both, and keeps the description inside the length search engines actually show.</p>
+  <div class="facts">
+    <div><b>Needs</b><span>An AI key: Gemini, OpenRouter, OpenAI or Anthropic.</span></div>
+    <div><b>Limit</b><span>A short topic or brief.</span></div>
+    <div><b>Cost</b><span>Billed by your provider per request.</span></div>
+  </div>
+  <p class="muted">It does not write the page itself, only the tags for it. It cannot see your existing pages, so give it the topic.</p>
+  <a class="back" href="#tools">↑ All tools</a>
+</section>
+
+<section id="tool-email-writer" class="tool" data-group="text">
+  <h2>Email Writer</h2>
+  <p class="lead-sm">A subject line and a body from a short brief.</p>
+  <p>You get both in the tone you pick, ready to paste into any mail client.</p>
+  <div class="facts">
+    <div><b>Needs</b><span>An AI key: Gemini, OpenRouter, OpenAI or Anthropic.</span></div>
+    <div><b>Limit</b><span>A short brief.</span></div>
+    <div><b>Cost</b><span>Billed by your provider per request.</span></div>
+  </div>
+  <p class="muted">It does not send email, and it does not look up the recipient or their history.</p>
+  <a class="back" href="#tools">↑ All tools</a>
+</section>
+
+<section id="tool-social-captions" class="tool" data-group="text">
+  <h2>Social Captions</h2>
+  <p class="lead-sm">Captions and hashtags for a post.</p>
+  <p>Caption text plus hashtags, in the tone you choose. It works for any platform, and nothing is posted for you.</p>
+  <div class="facts">
+    <div><b>Needs</b><span>An AI key: Gemini, OpenRouter, OpenAI or Anthropic.</span></div>
+    <div><b>Limit</b><span>A short brief.</span></div>
+    <div><b>Cost</b><span>Billed by your provider per request.</span></div>
+  </div>
+  <p class="muted">It does not publish to any network, and it does not schedule anything.</p>
+  <a class="back" href="#tools">↑ All tools</a>
+</section>
+
+<section id="tool-resume-letter" class="tool" data-group="text">
+  <h2>Resume + Cover Letter</h2>
+  <p class="lead-sm">A CV section and a matching cover letter from a role description.</p>
+  <p>Both come out in one run and stay consistent with each other, written against the role you paste in.</p>
+  <div class="facts">
+    <div><b>Needs</b><span>An AI key: Gemini, OpenRouter, OpenAI or Anthropic.</span></div>
+    <div><b>Limit</b><span>A role description.</span></div>
+    <div><b>Cost</b><span>Billed by your provider per request.</span></div>
+  </div>
+  <p class="muted">It does not format a CV document or export a PDF. It cannot verify your real experience, so you edit the result.</p>
+  <a class="back" href="#tools">↑ All tools</a>
+</section>
+
+<section id="tool-prompt-enhancer" class="tool" data-group="text">
+  <h2>Prompt Enhancer</h2>
+  <p class="lead-sm">A rough prompt in, a sharper one out.</p>
+  <p>It rewrites a vague prompt into something an image or text model can act on, and returns the improved prompt on its own.</p>
+  <div class="facts">
+    <div><b>Needs</b><span>An AI key: Gemini, OpenRouter, OpenAI or Anthropic.</span></div>
+    <div><b>Limit</b><span>A short prompt.</span></div>
+    <div><b>Cost</b><span>Billed by your provider per request.</span></div>
+  </div>
+  <p class="muted">It does not run the prompt, and it does not save a library of prompts.</p>
+  <a class="back" href="#tools">↑ All tools</a>
+</section>
+
+<section id="tool-ai-code" class="tool" data-group="text">
+  <h2>AI Code Assistant</h2>
+  <p class="lead-sm">Explain, fix or write code from a description.</p>
+  <p>Three jobs: explain existing code, fix it, or write new code. You choose the programming language.</p>
+  <div class="facts">
+    <div><b>Needs</b><span>An AI key: Gemini, OpenRouter, OpenAI or Anthropic.</span></div>
+    <div><b>Limit</b><span>A code snippet or a description.</span></div>
+    <div><b>Cost</b><span>Billed by your provider per request.</span></div>
+  </div>
+  <p class="muted">It does not run the code it writes, and it does not read your repository. Paste what matters.</p>
+  <a class="back" href="#tools">↑ All tools</a>
+</section>
+
+<section id="ai-files-voice" data-group="files">
+  <h2>AI tools that handle files</h2>
+  <p class="lead-sm">Four tools that take something in: a PDF, an image, or a block of text for speech.</p>
+  <p>They need an AI key like the text tools. Two of them need a key that can see images, and Text to Voice needs a speech model.</p>
+</section>
+
+<section id="tool-pdf-chat" class="tool" data-group="files">
+  <h2>PDF Chat</h2>
+  <p class="lead-sm">Upload a PDF, then ask questions about it.</p>
+  <p>The PDF is read on your own server with a PHP library, and only the extracted text goes to the model. No external conversion service, and no <code>pdftotext</code> binary to install.</p>
+  <div class="facts">
+    <div><b>Needs</b><span>An AI key: Gemini, OpenRouter, OpenAI or Anthropic.</span></div>
+    <div><b>Limit</b><span>PDF files up to 20 MB.</span></div>
+    <div><b>Cost</b><span>Billed by your provider per question.</span></div>
+  </div>
+  <p class="muted">It does not do OCR, so a scanned PDF with no text layer gives it nothing to read. It does not store your documents after the request.</p>
+  <a class="back" href="#tools">↑ All tools</a>
+</section>
+
+<section id="tool-ocr" class="tool" data-group="files">
+  <h2>Image to Text</h2>
+  <p class="lead-sm">Upload an image, get the text in it.</p>
+  <p>It reads text out of a photo, a screenshot or a scan, and returns it ready to copy.</p>
+  <div class="facts">
+    <div><b>Needs</b><span>A vision-capable AI key: Gemini, OpenRouter, OpenAI or Anthropic.</span></div>
+    <div><b>Limit</b><span>Images up to 10 MB, JPG, PNG or WebP.</span></div>
+    <div><b>Cost</b><span>Billed by your provider per image.</span></div>
+  </div>
+  <p class="muted">The quality is the vision model's, so small or skewed text can come back imperfect. It does not translate the text it finds.</p>
+  <a class="back" href="#tools">↑ All tools</a>
+</section>
+
+<section id="tool-image-to-prompt" class="tool" data-group="files">
+  <h2>Image to Prompt</h2>
+  <p class="lead-sm">Upload an image, get a prompt that would recreate it.</p>
+  <p>Useful when you want to restyle or reproduce an image you already have. It returns the prompt as text.</p>
+  <div class="facts">
+    <div><b>Needs</b><span>A vision-capable AI key: Gemini, OpenRouter, OpenAI or Anthropic.</span></div>
+    <div><b>Limit</b><span>Images up to 10 MB.</span></div>
+    <div><b>Cost</b><span>Billed by your provider per image.</span></div>
+  </div>
+  <p class="muted">It does not generate a new image. It describes what the model sees and cannot know the original settings.</p>
+  <a class="back" href="#tools">↑ All tools</a>
+</section>
+
+<section id="tool-text-to-voice" class="tool" data-group="files">
+  <h2>Text to Voice</h2>
+  <p class="lead-sm">Type text, pick a voice, download an MP3.</p>
+  <p>The audio plays in the page and downloads as an MP3. The voice list depends on which key you have: Gemini or OpenAI.</p>
+  <div class="facts">
+    <div><b>Needs</b><span>Gemini or OpenAI. Speech is a separate model family, so not every AI key includes it.</span></div>
+    <div><b>Limit</b><span>A block of text, sized to the provider's limit.</span></div>
+    <div><b>Cost</b><span>Billed by your provider per character.</span></div>
+  </div>
+  <p class="muted">It does not clone a voice, and it does not transcribe audio back to text.</p>
+  <a class="back" href="#tools">↑ All tools</a>
+</section>
+
+<section id="ai-image-tools" data-group="images">
+  <h2>AI image tools</h2>
+  <p class="lead-sm">Three tools that make or change an image.</p>
+  <p>Two of them need the iLoveAPI key, and one free key covers both. The generator needs nothing at all.</p>
+</section>
+
+<section id="tool-ai-image" class="tool" data-group="images">
+  <h2>AI Image Generator</h2>
+  <p class="lead-sm">A prompt and an orientation, and you get an image.</p>
+  <p>It works with no key at all. Without an image provider it falls back to Pollinations, which is free and needs no account, so a fresh install makes images on day one. Add an OpenAI or Stability key and it uses that instead.</p>
+  <div class="facts">
+    <div><b>Needs</b><span>Nothing. It works on a fresh install with no key and no account.</span></div>
+    <div><b>Limit</b><span>One prompt per run, with an orientation choice.</span></div>
+    <div><b>Cost</b><span>Free on the Pollinations fallback. With a key, Stability is usually cheaper per image than OpenAI.</span></div>
+  </div>
+  <p class="muted">It does not edit an existing image, and it does not guarantee a style or a subject. You refine the prompt. This is the one AI tool that works out of the box with no key.</p>
+  <a class="back" href="#tools">↑ All tools</a>
+</section>
+
+<section id="tool-image-upscaler" class="tool" data-group="images">
+  <h2>AI Image Upscaler</h2>
+  <p class="lead-sm">Enlarge an image and sharpen it.</p>
+  <p>You get a downloadable, enlarged image, not just a preview. Stability can be used instead of iLoveAPI as the higher-quality fallback.</p>
+  <div class="facts">
+    <div><b>Needs</b><span>An iLoveAPI public key. The same key covers Background Remover.</span></div>
+    <div><b>Limit</b><span>Per-image size limits are shown on the page.</span></div>
+    <div><b>Cost</b><span>iLoveAPI free tier: 2,500 credits a month. Stability is paid per image.</span></div>
+  </div>
+  <p class="muted">It does not restore detail that is not there, and it does not batch a folder. Without a key the page says an image API key is required and where the administrator adds it, instead of pretending.</p>
+  <a class="back" href="#tools">↑ All tools</a>
+</section>
+
+<section id="tool-background-remover" class="tool" data-group="images">
+  <h2>Background Remover</h2>
+  <p class="lead-sm">Cut the subject out of a photo, transparent PNG out.</p>
+  <p>You get a transparent PNG you can download. It shares its key with the Image Upscaler, so one iLoveAPI key covers both.</p>
+  <div class="facts">
+    <div><b>Needs</b><span>An iLoveAPI public key. One removal costs one credit.</span></div>
+    <div><b>Limit</b><span>Per-image size limits are shown on the page.</span></div>
+    <div><b>Cost</b><span>iLoveAPI free tier: 2,500 credits a month, which is 2,500 removals.</span></div>
+  </div>
+  <p class="muted">Hair-level detail needs a check on the edges, and it keeps no history of past removals. Without a key the page says plainly that an image API key is required, rather than returning something that looks like a result.</p>
+  <a class="back" href="#tools">↑ All tools</a>
+</section>
+
+<section id="more-tools" data-group="nokey">
+  <h2>More tools</h2>
+  <p class="lead-sm">The transcript tool, then the three everyday tools that need no key at all.</p>
+  <p>The three at the bottom of this page are the reason the site is useful before you add any key: they run on your server, or in the visitor's browser, and they cost nothing per use.</p>
+</section>
+
+<section id="tool-youtube-transcript" class="tool" data-group="nokey">
+  <h2>YouTube Transcript</h2>
+  <p class="lead-sm">Paste a YouTube URL, get the transcript as text.</p>
+  <p>The transcript comes back as copyable text. Supadata is the only provider for this tool.</p>
+  <div class="facts">
+    <div><b>Needs</b><span>A Supadata key. This is the only provider for this tool.</span></div>
+    <div><b>Limit</b><span>One video URL per run.</span></div>
+    <div><b>Cost</b><span>Supadata bills per request on its own plan. The free plan is 100 credits a month.</span></div>
+  </div>
+  <p class="muted">It does not download the video, and it cannot transcribe a video that has no captions available to the provider.</p>
+  <a class="back" href="#tools">↑ All tools</a>
+</section>
+
+<section id="link-shortener" class="tool" data-group="nokey">
   <h2>Link shortener</h2>
   <p>Visitors paste a long URL at <code>/tools/link-shortener</code> and get a short link like <code>/s/abc123</code>. Opening the short link redirects to the original address.</p>
+  <p>Every click is counted and listed in the admin.</p>
+  <div class="facts">
+    <div><b>Needs</b><span>Nothing. No key and no account.</span></div>
+    <div><b>Limit</b><span>One URL per run.</span></div>
+    <div><b>Cost</b><span>Nothing. It runs on your server.</span></div>
+  </div>
+  <p class="muted">It does not add UTM parameters for you, and no third party is involved, so a link cannot expire because someone else's free tier ran out.</p>
+  <a class="back" href="#tools">↑ All tools</a>
 </section>
 
-<section id="qr-generator">
+<section id="qr-generator" class="tool" data-group="nokey">
   <h2>QR code generator</h2>
   <p>Visitors enter a URL or text at <code>/tools/qr-generator</code>, customize the code and download it as PNG.</p>
+  <p>It also exports SVG. Both come with size and margin options, and the code is made on your server, so no external service is called.</p>
+  <div class="facts">
+    <div><b>Needs</b><span>Nothing. No key and no account.</span></div>
+    <div><b>Limit</b><span>Short text or a URL.</span></div>
+    <div><b>Cost</b><span>Nothing.</span></div>
+  </div>
+  <p class="muted">It does not track scans. The margin defaults to a quiet zone wide enough for phone cameras, and shrinking it below that can make a code unscannable.</p>
+  <a class="back" href="#tools">↑ All tools</a>
 </section>
 
-<section id="image-tools">
+<section id="image-tools" class="tool" data-group="nokey">
   <h2>Image tools</h2>
   <p>The image hub is at <code>/tools/manage-images</code>.</p>
-  <table>
-    <tr><th>Tool</th><th>Address</th></tr>
+  <div class="tw"><table>
+    <thead><tr><th>Tool</th><th>Address</th></tr></thead>
+    <tbody>
     <tr><td>Resize</td><td><code>/tools/image-resize</code></td></tr>
     <tr><td>Rotate</td><td><code>/tools/image-rotate</code></td></tr>
     <tr><td>Flip</td><td><code>/tools/image-flip</code></td></tr>
@@ -310,23 +775,30 @@
     <tr><td>Compress</td><td><code>/tools/image-compress</code></td></tr>
     <tr><td>Convert</td><td><code>/tools/image-convert</code></td></tr>
     <tr><td>Crop</td><td><code>/tools/image-crop</code></td></tr>
-  </table>
+    </tbody>
+  </table></div>
   <p>Each download is recorded through a rate-limited tracking request (60 per minute).</p>
+  <p>Nothing is uploaded. The work happens in the visitor's browser, so there is no server cost per image and no image stored on your server.</p>
+  <div class="facts">
+    <div><b>Needs</b><span>Nothing. No key and no account.</span></div>
+    <div><b>Limit</b><span>The visitor's browser memory, not the server. One image at a time.</span></div>
+    <div><b>Cost</b><span>Nothing. No server CPU, no storage, no provider.</span></div>
+  </div>
+  <p class="muted">Output defaults to JPG for the operations that produce a photo-like result; pick PNG or WebP where you need transparency or smaller files. Compress never makes a file larger: if the re-encode would grow it, the original is kept. Crop uses fixed aspect presets (free, 1:1, 4:3, 16:9 and similar) rather than an arbitrary ratio.</p>
+  <a class="back" href="#tools">↑ All tools</a>
 </section>
 
-<section id="temp-email">
+<section id="temp-email" data-group="email">
   <h2>Temp email</h2>
   <p>Visitors get a disposable address at <code>/tools/fake-mail</code> and read incoming messages in an inbox.</p>
   <p>Set the mail domain in the admin panel under <b>Tools → Temp Email</b> before you enable this tool.</p>
   <p>Rate limits protect your server: 5 address generations per minute and 30 inbox or message requests per minute.</p>
 </section>
 
-<section id="connect-domain">
+<section id="connect-domain" data-group="email">
   <h2>Connect a domain to Temp Email</h2>
   <p>Temp Email creates addresses like <code>random@yourdomain.com</code>. For this to work, you need to connect a domain name you own in two places: in your dashboard, and in your domain's DNS settings (at your registrar, for example Namecheap). Follow both steps below.</p>
 
-
-  
   <h3>Step 1. Enter your domain in the dashboard</h3>
   <ol class="steps">
     <li>Log in to the admin panel and click <b>Temp Email</b> in the left menu, under <b>Tools</b>.</li>
@@ -340,29 +812,33 @@
 
   <h4>A. Host Records</h4>
   <p>In the <b>Host Records</b> section, click <b>Add New Record</b> for each row below.</p>
-  <table>
-    <tr><th>Type</th><th>Host</th><th>Value</th><th>TTL</th></tr>
+  <div class="tw"><table>
+    <thead><tr><th>Type</th><th>Host</th><th>Value</th><th>TTL</th></tr></thead>
+    <tbody>
     <tr><td>A Record</td><td><code>@</code></td><td><code>YOUR_SERVER_IP</code></td><td>Automatic</td></tr>
     <tr><td>A Record</td><td><code>mail</code></td><td><code>YOUR_SERVER_IP</code></td><td>Automatic</td></tr>
     <tr><td>A Record</td><td><code>www</code></td><td><code>YOUR_SERVER_IP</code></td><td>Automatic</td></tr>
-  </table>
+    </tbody>
+  </table></div>
 
   <h4>B. Mail Settings (MX)</h4>
   <p>Scroll down to the <b>Mail Settings</b> section and choose <b>Custom MX</b> from the dropdown. The MX record is added here, not in Host Records. Click <b>Add New Record</b> and fill in:</p>
-  <table>
-    <tr><th>Type</th><th>Host</th><th>Value</th><th>Priority</th><th>TTL</th></tr>
+  <div class="tw"><table>
+    <thead><tr><th>Type</th><th>Host</th><th>Value</th><th>Priority</th><th>TTL</th></tr></thead>
+    <tbody>
     <tr><td>MX Record</td><td><code>@</code></td><td><code>mail.yourdomain.com.</code></td><td><code>10</code></td><td>Automatic</td></tr>
-  </table>
+    </tbody>
+  </table></div>
   <p>Namecheap shows the value with a dot at the end (<code>mail.yourdomain.com.</code>). That is normal, and you can type it with or without the dot.</p>
   <p>Save each row with the green check mark.</p>
-
-  
 </section>
-<section id="routes">
+
+<section id="routes" data-group="ref">
   <h2>Routes</h2>
   <h3>Public</h3>
-  <table>
-    <tr><th>Address</th><th>Purpose</th></tr>
+  <div class="tw"><table>
+    <thead><tr><th>Address</th><th>Purpose</th></tr></thead>
+    <tbody>
     <tr><td><code>/</code></td><td>Home</td></tr>
     <tr><td><code>/tools</code></td><td>All tools</td></tr>
     <tr><td><code>/about</code>, <code>/our-mission</code>, <code>/contact</code></td><td>Company pages and contact form</td></tr>
@@ -370,10 +846,12 @@
     <tr><td><code>/page/{slug}</code></td><td>Custom pages</td></tr>
     <tr><td><code>/sitemap</code></td><td>Sitemap page</td></tr>
     <tr><td><code>/ads.txt</code></td><td>Ads.txt file</td></tr>
-  </table>
+    </tbody>
+  </table></div>
   <h3>Admin</h3>
-  <table>
-    <tr><th>Address</th><th>Purpose</th></tr>
+  <div class="tw"><table>
+    <thead><tr><th>Address</th><th>Purpose</th></tr></thead>
+    <tbody>
     <tr><td><code>/admin/dashboard</code></td><td>Dashboard</td></tr>
     <tr><td><code>/admin/posts</code>, <code>/admin/pages</code></td><td>Content</td></tr>
     <tr><td><code>/admin/users</code></td><td>Users</td></tr>
@@ -381,22 +859,25 @@
     <tr><td><code>/admin/ads</code></td><td>Ads</td></tr>
     <tr><td><code>/admin/custom-scripts</code></td><td>Custom scripts</td></tr>
     <tr><td><code>/admin/tools/...</code></td><td>Tool manager</td></tr>
-  </table>
+    </tbody>
+  </table></div>
 </section>
 
-
-
-<section id="support">
+<section id="support" data-group="ref">
   <h2>Support</h2>
   <p>Need help? Open a ticket from the item page on CodeCanyon with your purchase code. Support covers installation, bugs and questions about included features.</p>
   <p>Free installation is included for every buyer.</p>
 </section>
+
 </main>
 
-<aside class="toc" aria-label="On this page"><b>On this page</b><div id="toc"></div></aside>
+<aside class="toc" aria-label="On this page">
+  <span class="toc-label" id="toc-label">On this page</span>
+  <div id="toc"></div>
+</aside>
 </div>
 
-<footer>© 2026 All In One. All rights reserved.</footer>
+<footer><p>© 2026 All In One. All rights reserved.</p></footer>
 <script src="js/script.js"></script>
 </body>
 </html>
