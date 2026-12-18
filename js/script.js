@@ -36,6 +36,7 @@
   /* ---- mobile contents panel ---- */
 
   var nav = document.getElementById('nav');
+  var navScroll = nav.querySelector('.navlist') || nav;
   var navbtn = document.getElementById('navbtn');
   var small = matchMedia('(max-width: 820px)');
 
@@ -104,9 +105,9 @@
       a.classList.toggle('on', on);
       if (on) {
         a.setAttribute('aria-current', 'true');
-        var r = a.getBoundingClientRect(), n = nav.getBoundingClientRect();
-        if (r.top < n.top + 52 || r.bottom > n.bottom - 24) {
-          nav.scrollTop += r.top - n.top - 120;
+        var r = a.getBoundingClientRect(), n = navScroll.getBoundingClientRect();
+        if (r.top < n.top + 24 || r.bottom > n.bottom - 24) {
+          navScroll.scrollTop += r.top - n.top - 120;
         }
       } else {
         a.removeAttribute('aria-current');
