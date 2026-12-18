@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All In One — Documentation</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+<a class="brand" href="#introduction"><img class="logo" src="images/logo.webp" alt="" width="36" height="36">All In One <small></small></a>  <button id="theme" aria-label="Toggle light and dark theme"></button>
+</header>
+
+<div class="wrap">
+<nav class="side" aria-label="Documentation">
+  <input id="q" type="search" placeholder="Search docs…" aria-label="Search docs">
+  <h4>Get started</h4>
+  <a href="#introduction">Introduction</a>
+  <a href="#requirements">Requirements</a>
+  <a href="#free-installation">Free installation</a>
+  <a href="#installation">Installation wizard</a>
+
+  
+  <h4>Admin panel</h4>
+  <a href="#admin">Dashboard &amp; login</a>
+
+  <a href="#content">Blog &amp; pages</a>
+  <a href="#users">Users</a>
+  <a href="#settings">Settings</a>
+  <a href="#ads">Ads &amp; ads.txt</a>
+  <a href="#scripts">Custom scripts</a>
+  <h4>Tools</h4>
+  <a href="#link-shortener">Link shortener</a>
+  <a href="#qr-generator">QR code generator</a>
+  <a href="#image-tools">Image tools</a>
+  <a href="#temp-email">Temp email</a>
+  <a href="#connect-domain">Connect a domain</a>
+  <h4>Reference</h4>
+  <a href="#routes">Routes</a>
+
+  <a href="#support">Support</a>
+</nav>
+
+<main>
+<section id="introduction">
+  <h1>All In One</h1>
+  <p class="lead">A multi-tool website built with Laravel. Visitors use link shortening, QR codes, image tools and disposable email with no signup. You manage everything from one admin panel.</p>
+  <h3>Main features</h3>
+  <ul>
+    <li><b>4 tool groups:</b> Link Shortener, QR Code Generator, Image Tools, Temp Email.</li>
+    <li><b>Tool manager:</b> enable, disable, edit and reorder each tool.</li>
+    <li><b>Blog and custom pages</b> for SEO and legal content.</li>
+    <li><b>Ads management</b> and an editable <code>ads.txt</code>.</li>
+    <li><b>Custom scripts</b> for analytics and other head/body code.</li>
+    <li><b>Web installer</b> with a step-by-step wizard.</li>
+    <li><b>Light and dark theme</b>, responsive layout, sitemap page.</li>
+  </ul>
+</section>
+
+<section id="requirements">
+  <h2>Requirements</h2>
+  <table>
+    <tr><th>Item</th><th>Specification</th></tr>
+    <tr><td>Framework</td><td>Laravel 13</td></tr>
+    <tr><td>Backend</td><td>PHP 8.3 or higher</td></tr>
+    <tr><td>Frontend</td><td>Blade + Tailwind CSS</td></tr>
+    <tr><td>Database</td><td>MySQL</td></tr>
+    <tr><td>Installation</td><td>Web installation wizard</td></tr>
+    <tr><td>Hosting</td><td>Shared hosting compatible</td></tr>
+  </table>
+ 
+  
+</section>
+
+<section id="free-installation">
+  <h2>Free installation</h2>
+  <div class="free">
+    <h3>We install it for you. Free.</h3>
+    <p>Every buyer gets free installation by our team. Send us your hosting details and we set up the script on your server.</p>
+  </div>
+  <p>To request it, open a ticket through the support link on the item page and include:</p>
+  <ul>
+    <li>Your CodeCanyon purchase code.</li>
+    <li>Your domain name.</li>
+    <li>Hosting panel login (cPanel or similar), or FTP and database details.</li>
+  </ul>
+  <div class="note"><b>Tip</b>Create a temporary access account for us and delete it after installation.</div>
+</section>
+
+<section id="installation">
+  <h2>Installation wizard</h2>
+  <p>To install it yourself, upload the files and open <code>https://yourdomain.com/install</code>.</p>
+  <ol class="steps">
+    <li><b>Upload.</b> Extract the package and upload all files to your server.</li>
+    <li><b>Create a database.</b> Create an empty MySQL database and a user with full access.</li>
+    <li><b>Open the installer.</b> Go to <code>/install</code> and check the requirements.</li>
+    <li><b>Database step</b> (<code>/install/database</code>). Enter host, database name, username and password.</li>
+    <li><b>Setup step</b> (<code>/install/setup</code>). Enter site name and the admin account details, then run the install.</li>
+    <li><b>Finish</b> (<code>/install/finish</code>). Log in to the admin panel.</li>
+  </ol>
+
+</section>
+
+
+
+<section id="admin">
+  <h2>Dashboard and login</h2>
+  <p>The admin area lives under <code>/admin</code>. After you log in, <code>/admin/dashboard</code> shows an overview of your site.</p>
+  <p>Use the search box in the admin panel to find content quickly. Update your name, email and password from <b>Profile</b>.</p>
+</section>
+
+
+
+
+<section id="content">
+  <h2>Blog and pages</h2>
+  <p><b>Posts</b> power the public blog at <code>/blog</code>. Each post has its own address at <code>/blog/your-slug</code>.</p>
+  <p><b>Pages</b> are static pages such as Terms of Use or Privacy Policy. They appear at <code>/page/your-slug</code>.</p>
+  <p>Both support create, edit and delete from the admin panel.</p>
+</section>
+
+<section id="users">
+  <h2>Users</h2>
+  <p>Create, view and delete admin users from <b>Users</b>. Use strong passwords </p>
+</section>
+
+<section id="settings">
+  <h2>Settings</h2>
+  <p>Site settings are grouped into tabs: <b>General</b>, <b>SEO</b>, <b>Social links</b>, <b>Tools</b>, <b>Email (SMTP)</b> and <b>Donation</b>. Each tab has its own <b>Save changes</b> button, so save each group separately before you switch to another tab.</p>
+
+  <h3>General</h3>
+  <p>Set the site name, the description, the light and dark logos and the favicon.</p>
+
+  <h3>SEO</h3>
+  <p>Set the meta title (max 70 characters), the meta description (max 170 characters), the OG image (recommended size 1200×630) and the robots rule.</p>
+
+  <h3>Social links</h3>
+  <p>Add the full URL of each social profile. Leave a field empty to hide that link from the footer.</p>
+
+  <h3>Tools</h3>
+  <p>Tick or untick a tool to enable or disable it on your site: Link Shortener, QR Code Generator, Image Tools and Temp Email.</p>
+
+  <h3>Donation</h3>
+  <p>Paste your Ko-fi link. Leave the field empty to hide the donation button in the header and the text in the footer.</p>
+
+  <h3>Email (SMTP)</h3>
+  <p>The <b>Email (SMTP)</b> tab lets your site send emails (contact form messages, notifications). Without these settings, the contact form cannot send anything.</p>
+
+  <table>
+    <tr><th>Field</th><th>What to enter</th></tr>
+    <tr><td>SMTP host</td><td>The mail server of your provider, for example <code>smtp.gmail.com</code></td></tr>
+    <tr><td>Port</td><td><code>587</code> for TLS, or <code>465</code> for SSL</td></tr>
+    <tr><td>Username</td><td>Your full email address</td></tr>
+    <tr><td>Password</td><td>Your SMTP password (for Gmail, an App Password, see below)</td></tr>
+    <tr><td>Encryption</td><td><b>TLS</b> with port 587, or <b>SSL</b> with port 465</td></tr>
+    <tr><td>From address</td><td>The sender address shown to the reader</td></tr>
+    <tr><td>From name</td><td>The sender name shown to the reader</td></tr>
+  </table>
+  <p>After you save, the password is stored and the field shows a "Saved" hint. Leave the password field empty on later saves to keep the current password.</p>
+
+  <h4>Option A. Connect with Gmail (App Password)</h4>
+  <p>Gmail does not accept your normal password for SMTP. You must create an <b>App Password</b>.</p>
+  <ol>
+    <li>Open your Google Account at <code>myaccount.google.com</code> and go to <b>Security</b>.</li>
+    <li>Under <b>How you sign in to Google</b>, turn on <b>2-Step Verification</b>. App Passwords are not available without it.</li>
+    <li>Go to <code>myaccount.google.com/apppasswords</code>, or search for <b>App passwords</b> in the search bar of your Google Account.</li>
+    <li>Type an app name, for example <code>My Website</code>, and click <b>Create</b>.</li>
+    <li>Google shows a 16-character password. Copy it now, because you cannot see it again. Remove the spaces when you paste it.</li>
+    <li>Go to <b>Settings → Email (SMTP)</b> and fill in the form:</li>
+  </ol>
+  <table>
+    <tr><th>Field</th><th>Value</th></tr>
+    <tr><td>SMTP host</td><td><code>smtp.gmail.com</code></td></tr>
+    <tr><td>Port</td><td><code>587</code></td></tr>
+    <tr><td>Username</td><td><code>yourname@gmail.com</code></td></tr>
+    <tr><td>Password</td><td>The 16-character App Password</td></tr>
+    <tr><td>Encryption</td><td>TLS</td></tr>
+    <tr><td>From address</td><td><code>yourname@gmail.com</code></td></tr>
+    <tr><td>From name</td><td>Your site name</td></tr>
+  </table>
+  <p>Click <b>Save changes</b>. Gmail only sends mail from the account itself, so keep the From address the same as the username.</p>
+
+  <h4>Option B. Connect with your own domain mailbox</h4>
+  <p>If you created a mailbox on your hosting (for example <code>contact@yourdomain.com</code>), use the details from your hosting panel. The usual values are:</p>
+  <table>
+    <tr><th>Field</th><th>Value</th></tr>
+    <tr><td>SMTP host</td><td><code>mail.yourdomain.com</code></td></tr>
+    <tr><td>Port</td><td><code>587</code> (TLS) or <code>465</code> (SSL)</td></tr>
+    <tr><td>Username</td><td><code>contact@yourdomain.com</code></td></tr>
+    <tr><td>Password</td><td>The mailbox password</td></tr>
+  </table>
+
+  <h4>Send a test email</h4>
+  <ol>
+    <li>Click <b>Save changes</b> first. The test uses the saved settings, not the values still in the form.</li>
+    <li>In the <b>Send test email</b> box, type an address you can read and click <b>Send test</b>.</li>
+    <li>A green message means the settings work. Check the inbox, and the spam folder too.</li>
+  </ol>
+
+  <h4>If the test fails</h4>
+  <ul>
+    <li><b>Authentication failed.</b> With Gmail, you used your normal password instead of an App Password, or 2-Step Verification is off. Create a new App Password and paste it without spaces.</li>
+    <li><b>Connection timed out.</b> The port is blocked by your server. Try <code>465</code> with SSL instead of <code>587</code> with TLS, and ask your host if outgoing SMTP is allowed.</li>
+    <li><b>Encryption mismatch.</b> Port <code>587</code> goes with TLS, and port <code>465</code> goes with SSL. Do not mix them.</li>
+    <li><b>Email goes to spam.</b> Make sure the SPF record from <a href="#dns">Step 2</a> is added to your domain, and that the From address uses your own domain.</li>
+  </ul>
+</section>
+
+<section id="ads">
+  <h2>Ads and ads.txt</h2>
+  <p>The <b>Ads</b> page lets you show ads on your site and earn from them. You can add, edit, delete, pause and resume ads without touching any code. You can also manage your <code>ads.txt</code> file from the same page.</p>
+
+  <h3>The Ads list</h3>
+  <p>All your ads are shown in one table. At the top you can:</p>
+  <ul>
+    <li><b>Search</b> by ad title or by place name. For example, typing <code>tool</code> shows every ad placed on tool pages. Results update as you type.</li>
+    <li><b>Filter by status</b>: Active (shown on the site) or Paused (hidden).</li>
+    <li><b>Filter by place</b> to see only the ads of one position.</li>
+    <li><b>Choose how many ads per page</b>: 10, 25 or 50.</li>
+  </ul>
+  <p>The page also shows the total number of ads and how many are active now.</p>
+
+  <h3>Add a new ad</h3>
+  <ol class="steps">
+    <li>Open <b>Ads</b> in the left menu and click the button to add a new ad.</li>
+    <li><b>Title</b>: a name for your own use, up to 100 characters. Visitors do not see it. Example: <code>Google AdSense, top banner</code>.</li>
+    <li><b>Place</b>: choose where the ad appears (see the table below).</li>
+    <li><b>Type</b>: choose <b>Code</b> or <b>Image</b>.</li>
+    <li>Tick <b>Active</b> if you want the ad to show right away, then save.</li>
+  </ol>
+
+  <h4>Type 1. Code</h4>
+  <p>Use this for ad networks like Google AdSense. Copy the ad code from your ad network and paste it in the <b>Code</b> field (up to 20,000 characters). Save, and the ad appears in the chosen place.</p>
+
+  <h4>Type 2. Image</h4>
+  <p>Use this for your own banners or direct sponsors.</p>
+  <ul>
+    <li><b>Image</b>: JPG, PNG, WEBP or GIF, maximum 2 MB. Use the size recommended for the place you chose.</li>
+    <li><b>Link</b> (optional): the page that opens when a visitor clicks the banner. It must start with <code>http://</code> or <code>https://</code>.</li>
+  </ul>
+  <p>When you edit an image ad, you do not need to upload the image again. Upload a new one only if you want to replace it.</p>
+  <p>If you change an ad from <b>Image</b> to <b>Code</b> (or the other way), the old content is removed.</p>
+
+  <h3>Where ads can appear</h3>
+  <table>
+    <tr><th>Group</th><th>Place</th><th>Where it shows</th><th>Best size</th></tr>
+    <tr><td rowspan="2">All pages</td><td>Top</td><td>Under the header, on every page</td><td>728x90</td></tr>
+    <tr><td>Bottom</td><td>Before the footer, on every page</td><td>728x90</td></tr>
+    <tr><td rowspan="2">Tool pages</td><td>Below the result</td><td>Right after the tool output (usually the best earner)</td><td>728x90 or 336x280</td></tr>
+    <tr><td>Middle</td><td>Between "How it works" and the FAQ</td><td>728x90</td></tr>
+    <tr><td rowspan="2">Blog list</td><td>Top</td><td>Under the blog title</td><td>728x90</td></tr>
+    <tr><td>Between posts</td><td>After the 3rd post in the list</td><td>728x90</td></tr>
+    <tr><td rowspan="3">Single post</td><td>Above the article</td><td>Before the post content</td><td>728x90</td></tr>
+    <tr><td>Inside the article</td><td>After the 2nd paragraph</td><td>336x280</td></tr>
+    <tr><td>Below the article</td><td>After the post content</td><td>728x90</td></tr>
+    <tr><td rowspan="3">Static pages</td><td>Top</td><td>Between the page title and the content</td><td>728x90</td></tr>
+    <tr><td>Inside the content</td><td>After the 2nd paragraph</td><td>336x280</td></tr>
+    <tr><td>Bottom</td><td>Below the content</td><td>728x90</td></tr>
+  </table>
+  <p>You can create several ads for the same place. If more than one is active, the site shows <b>one of them at random</b> each time the page loads. This is useful to rotate sponsors or to test which ad earns more.</p>
+
+  <h3>Edit, pause and delete</h3>
+  <ul>
+    <li><b>Edit</b>: change any detail of an ad, then save.</li>
+    <li><b>Pause / Resume</b>: use the switch on the ad row. A paused ad is hidden from the site but stays in your list, so you can turn it back on later.</li>
+    <li><b>Delete</b>: removes the ad for good. If it is an image ad, the uploaded image is deleted too.</li>
+  </ul>
+
+  <h3>ads.txt</h3>
+  <p><code>ads.txt</code> is a small text file that tells ad networks which companies are allowed to sell ads on your site. Networks like Google AdSense ask for it, and without it your earnings can be limited.</p>
+  <ol class="steps">
+    <li>Get the line(s) from your ad network. For AdSense it looks like <code>google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0</code> (use your own publisher ID).</li>
+    <li>In <b>Ads</b>, find the <b>ads.txt</b> box and paste the content, one line per network.</li>
+    <li>Click save (maximum 5,000 characters).</li>
+    <li>Open <code>yourwebsite.com/ads.txt</code> in your browser. You should see your text as plain text.</li>
+  </ol>
+  <p>Ad networks can take a few hours to a few days to notice the file.</p>
+
+
+  
+</section>
+
+<section id="scripts">
+  <h2>Custom scripts</h2>
+  <p>Add tracking or widget code, for example Google Analytics, without touching template files. Save it under <b>Custom scripts</b>.</p>
+</section>
+
+<section id="link-shortener">
+  <h2>Link shortener</h2>
+  <p>Visitors paste a long URL at <code>/tools/link-shortener</code> and get a short link like <code>/s/abc123</code>. Opening the short link redirects to the original address.</p>
+</section>
+
+<section id="qr-generator">
+  <h2>QR code generator</h2>
+  <p>Visitors enter a URL or text at <code>/tools/qr-generator</code>, customize the code and download it as PNG.</p>
+</section>
+
+<section id="image-tools">
+  <h2>Image tools</h2>
+  <p>The image hub is at <code>/tools/manage-images</code>.</p>
+  <table>
+    <tr><th>Tool</th><th>Address</th></tr>
+    <tr><td>Resize</td><td><code>/tools/image-resize</code></td></tr>
+    <tr><td>Rotate</td><td><code>/tools/image-rotate</code></td></tr>
+    <tr><td>Flip</td><td><code>/tools/image-flip</code></td></tr>
+    <tr><td>Watermark</td><td><code>/tools/image-watermark</code></td></tr>
+    <tr><td>JPG to PNG</td><td><code>/tools/jpg-to-png</code></td></tr>
+    <tr><td>PNG to JPG</td><td><code>/tools/png-to-jpg</code></td></tr>
+    <tr><td>Image to WebP</td><td><code>/tools/image-to-webp</code></td></tr>
+    <tr><td>Compress</td><td><code>/tools/image-compress</code></td></tr>
+    <tr><td>Convert</td><td><code>/tools/image-convert</code></td></tr>
+    <tr><td>Crop</td><td><code>/tools/image-crop</code></td></tr>
+  </table>
+  <p>Each download is recorded through a rate-limited tracking request (60 per minute).</p>
+</section>
+
+<section id="temp-email">
+  <h2>Temp email</h2>
+  <p>Visitors get a disposable address at <code>/tools/fake-mail</code> and read incoming messages in an inbox.</p>
+  <p>Set the mail domain in the admin panel under <b>Tools → Temp Email</b> before you enable this tool.</p>
+  <p>Rate limits protect your server: 5 address generations per minute and 30 inbox or message requests per minute.</p>
+</section>
+
+<section id="connect-domain">
+  <h2>Connect a domain to Temp Email</h2>
+  <p>Temp Email creates addresses like <code>random@yourdomain.com</code>. For this to work, you need to connect a domain name you own in two places: in your dashboard, and in your domain's DNS settings (at your registrar, for example Namecheap). Follow both steps below.</p>
+
+
+  
+  <h3>Step 1. Enter your domain in the dashboard</h3>
+  <ol class="steps">
+    <li>Log in to the admin panel and click <b>Temp Email</b> in the left menu, under <b>Tools</b>.</li>
+    <li>Make sure the switch at the top right shows <b>Active</b>.</li>
+    <li>Find the <b>Email domain</b> box and type your domain in the field, without <code>http://</code> or <code>www</code>. Example: <code>yourdomain.com</code>.</li>
+    <li>Click <b>Save domain</b>.</li>
+  </ol>
+
+  <h3>Step 2. Connect the domain to your server</h3>
+  <p>Log in to your registrar (the steps below use Namecheap). Go to <b>Domain List</b>, click <b>Manage</b> next to your domain, then open the <b>Advanced DNS</b> tab. Replace <code>YOUR_SERVER_IP</code> with the IP address of your server. Your hosting provider shows it in your hosting account.</p>
+
+  <h4>A. Host Records</h4>
+  <p>In the <b>Host Records</b> section, click <b>Add New Record</b> for each row below.</p>
+  <table>
+    <tr><th>Type</th><th>Host</th><th>Value</th><th>TTL</th></tr>
+    <tr><td>A Record</td><td><code>@</code></td><td><code>YOUR_SERVER_IP</code></td><td>Automatic</td></tr>
+    <tr><td>A Record</td><td><code>mail</code></td><td><code>YOUR_SERVER_IP</code></td><td>Automatic</td></tr>
+    <tr><td>A Record</td><td><code>www</code></td><td><code>YOUR_SERVER_IP</code></td><td>Automatic</td></tr>
+  </table>
+
+  <h4>B. Mail Settings (MX)</h4>
+  <p>Scroll down to the <b>Mail Settings</b> section and choose <b>Custom MX</b> from the dropdown. The MX record is added here, not in Host Records. Click <b>Add New Record</b> and fill in:</p>
+  <table>
+    <tr><th>Type</th><th>Host</th><th>Value</th><th>Priority</th><th>TTL</th></tr>
+    <tr><td>MX Record</td><td><code>@</code></td><td><code>mail.yourdomain.com.</code></td><td><code>10</code></td><td>Automatic</td></tr>
+  </table>
+  <p>Namecheap shows the value with a dot at the end (<code>mail.yourdomain.com.</code>). That is normal, and you can type it with or without the dot.</p>
+  <p>Save each row with the green check mark.</p>
+
+  
+</section>
+<section id="routes">
+  <h2>Routes</h2>
+  <h3>Public</h3>
+  <table>
+    <tr><th>Address</th><th>Purpose</th></tr>
+    <tr><td><code>/</code></td><td>Home</td></tr>
+    <tr><td><code>/tools</code></td><td>All tools</td></tr>
+    <tr><td><code>/about</code>, <code>/our-mission</code>, <code>/contact</code></td><td>Company pages and contact form</td></tr>
+    <tr><td><code>/blog</code>, <code>/blog/{slug}</code></td><td>Blog</td></tr>
+    <tr><td><code>/page/{slug}</code></td><td>Custom pages</td></tr>
+    <tr><td><code>/sitemap</code></td><td>Sitemap page</td></tr>
+    <tr><td><code>/ads.txt</code></td><td>Ads.txt file</td></tr>
+  </table>
+  <h3>Admin</h3>
+  <table>
+    <tr><th>Address</th><th>Purpose</th></tr>
+    <tr><td><code>/admin/dashboard</code></td><td>Dashboard</td></tr>
+    <tr><td><code>/admin/posts</code>, <code>/admin/pages</code></td><td>Content</td></tr>
+    <tr><td><code>/admin/users</code></td><td>Users</td></tr>
+    <tr><td><code>/admin/settings</code></td><td>Settings</td></tr>
+    <tr><td><code>/admin/ads</code></td><td>Ads</td></tr>
+    <tr><td><code>/admin/custom-scripts</code></td><td>Custom scripts</td></tr>
+    <tr><td><code>/admin/tools/...</code></td><td>Tool manager</td></tr>
+  </table>
+</section>
+
+
+
+<section id="support">
+  <h2>Support</h2>
+  <p>Need help? Open a ticket from the item page on CodeCanyon with your purchase code. Support covers installation, bugs and questions about included features.</p>
+  <p>Free installation is included for every buyer.</p>
+</section>
+</main>
+
+<aside class="toc" aria-label="On this page"><b>On this page</b><div id="toc"></div></aside>
+</div>
+
+<footer>© 2026 All In One. All rights reserved.</footer>
+<script src="js/script.js"></script>
+</body>
+</html>
