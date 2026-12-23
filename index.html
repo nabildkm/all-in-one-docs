@@ -48,9 +48,23 @@
   </div>
 
   <div class="grp">
+    <h4>Plans &amp; payments</h4>
+    <a href="#plans">Plans &amp; pricing</a>
+    <a href="#plan-form">The plan form</a>
+    <a href="#plan-savings">Savings &amp; prices</a>
+    <a href="#payments">Payments &amp; gateways</a>
+    <a href="#checkout">Checkout</a>
+    <a href="#account">What a subscriber sees</a>
+    <a href="#subscribers">Subscribers</a>
+    <a href="#transactions">Transactions</a>
+    <a href="#billing-off">With payments off</a>
+  </div>
+
+  <div class="grp">
     <h4>Tools</h4>
     <a href="#tools">All tools</a>
     <a href="#api-keys">API keys &amp; costs</a>
+    <a href="#ai-limits">AI limits</a>
 
     <a class="glabel" href="#ai-text-tools">AI text tools</a>
     <a href="#tool-ai-chat">AI Chat</a>
@@ -110,6 +124,7 @@
     <li><b>Tool manager:</b> enable, disable, edit and reorder each tool.</li>
     <li><b>Blog and custom pages</b> for SEO and legal content.</li>
     <li><b>Ads management</b> and an editable <code>ads.txt</code>.</li>
+    <li><b>Plans and subscriptions</b> through Stripe and PayPal, with a free tier, a customer billing page and a daily AI allowance per plan.</li>
     <li><b>Custom scripts</b> for analytics and other head/body code.</li>
     <li><b>Web installer</b> with a step-by-step wizard.</li>
     <li><b>Light and dark theme</b>, responsive layout, sitemap page.</li>
@@ -163,6 +178,7 @@
   <h2>Dashboard and login</h2>
   <p>The admin area lives under <code>/admin</code>. After you log in, <code>/admin/dashboard</code> shows an overview of your site.</p>
   <p>Use the search box in the admin panel to find content quickly. Update your name, email and password from <b>Profile</b>.</p>
+  <p>The panel speaks English, French and Arabic, and its language is separate from the site's: switching it changes what you read while you work, not what your visitors see. Pick it from the switcher in the panel header. Above every page heading a breadcrumb shows where you are and links back to the section you came from.</p>
 </section>
 
 <section id="content" data-group="admin">
@@ -306,10 +322,12 @@
     <tbody>
     <tr><td>All pages</td><td>Top</td><td>Under the header, on every page</td><td>728x90</td></tr>
     <tr><td>All pages</td><td>Bottom</td><td>Before the footer, on every page</td><td>728x90</td></tr>
+    <tr><td>Tool pages</td><td>Top</td><td>Under the tool page header, above the tool itself</td><td>728x90</td></tr>
     <tr><td>Tool pages</td><td>Below the result</td><td>Right after the tool output (usually the best earner)</td><td>728x90 or 336x280</td></tr>
     <tr><td>Tool pages</td><td>Middle</td><td>Between "How it works" and the FAQ</td><td>728x90</td></tr>
     <tr><td>Blog list</td><td>Top</td><td>Under the blog title</td><td>728x90</td></tr>
     <tr><td>Blog list</td><td>Between posts</td><td>After the 3rd post in the list</td><td>728x90</td></tr>
+    <tr><td>Blog list</td><td>Bottom</td><td>After the last post in the list</td><td>728x90</td></tr>
     <tr><td>Single post</td><td>Above the article</td><td>Before the post content</td><td>728x90</td></tr>
     <tr><td>Single post</td><td>Inside the article</td><td>After the 2nd paragraph</td><td>336x280</td></tr>
     <tr><td>Single post</td><td>Below the article</td><td>After the post content</td><td>728x90</td></tr>
@@ -336,11 +354,123 @@
     <li>Open <code>yourwebsite.com/ads.txt</code> in your browser. You should see your text as plain text.</li>
   </ol>
   <p>Ad networks can take a few hours to a few days to notice the file.</p>
+
+  <h3>Ad blockers, and why the panel looks different</h3>
+  <p>An ad blocker hides anything whose markup looks like an ad: a class name starting with <code>ad-</code>, <code>ads-</code>, <code>advert</code>, <code>banner</code>, <code>promo</code> or <code>sponsor</code> is enough. That is why the admin panel uses none of those names for its own elements - the ads screen, its cards and its notices all use names an ad blocker leaves alone.</p>
+  <p>The ads themselves are placed by the site and can still be blocked by the visitor's browser. That is normal and expected: a blocked ad is a visitor who has chosen not to see advertising.</p>
 </section>
 
 <section id="scripts" data-group="admin">
   <h2>Custom scripts</h2>
   <p>Add tracking or widget code, for example Google Analytics, without touching template files. Save it under <b>Custom scripts</b>.</p>
+</section>
+
+<section id="plans" data-group="billing">
+  <h2>Plans and pricing</h2>
+  <p class="lead-sm">A plan is one card on the pricing page. It carries its own price for each billing period, the tools it unlocks and the AI allowance it gives.</p>
+  <p><b>Admin → Plans &amp; Prices</b> lists every plan, including the ones you have taken off sale. The pricing page shows only the plans that are on sale, in the order you set.</p>
+
+  <h3>What a plan is made of</h3>
+  <ul>
+    <li><b>Name and tagline</b>: what the card says, in English, and the same two lines in Arabic and French if you fill them in. A language you leave empty falls back to the English text.</li>
+    <li><b>A price per billing period</b>: one month, three months, six months and twelve months. A period you leave empty is simply not sold for that plan, and the card says so when a visitor picks it.</li>
+    <li><b>The tools it unlocks</b>: tick the tools one by one, or tick <b>Every tool</b> to include the ones you add later.</li>
+    <li><b>AI runs per day</b>: the allowance the plan gives each account, described in <a href="#ai-limits">AI limits</a>.</li>
+    <li><b>Free tier</b>: the plan an account with no subscription sits on. One plan should carry it.</li>
+    <li><b>On sale</b> and <b>Featured</b>: whether the card appears on the pricing page, and whether it is the one drawn with the emphasis.</li>
+  </ul>
+
+  <h3 id="plan-form">The plan form, field by field</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Field</th><th>What it does</th></tr></thead>
+    <tbody>
+    <tr><td>Name</td><td>The plan name, up to 60 characters. Shown on the card and used to build the slug.</td></tr>
+    <tr><td>Slug</td><td>The plan's address. Leave it empty and it is built from the name. It cannot repeat another plan's slug.</td></tr>
+    <tr><td>One line under the name</td><td>The tagline under the plan name on the card.</td></tr>
+    <tr><td>Card icon</td><td>The small line drawing at the top of the card.</td></tr>
+    <tr><td>Currency</td><td>Three letters, for example <code>USD</code>. Every amount on the plan is in this currency, and nothing is converted at checkout.</td></tr>
+    <tr><td>Amounts for 1, 3, 6 and 12 months</td><td>What the buyer pays for that whole period. Leave one empty to stop selling it.</td></tr>
+    <tr><td>Saving % (six and twelve months)</td><td>Read from the amounts, not typed into the plan. See <a href="#plan-savings">Savings and prices</a>.</td></tr>
+    <tr><td>What the plan includes</td><td>The bullet list on the card, one line per bullet.</td></tr>
+    <tr><td>Name, tagline, features and button in Arabic and French</td><td>The same card in the other two languages. A field you leave empty falls back to English.</td></tr>
+    <tr><td>Tools this plan unlocks</td><td>The tools the plan opens, or <b>Every tool</b>.</td></tr>
+    <tr><td>AI runs per day</td><td>The daily AI allowance for an account on this plan. <code>0</code> means no cap.</td></tr>
+    <tr><td>Free trial days</td><td>Days before the first charge. <code>0</code> means no trial.</td></tr>
+    <tr><td>Order</td><td>Where the card sits on the pricing page.</td></tr>
+    <tr><td>On sale, Free tier, Featured</td><td>The three switches described above.</td></tr>
+    </tbody>
+  </table></div>
+  <p>Saving a plan keeps what the form does not show. The translated name, for example, has its own field now, and anything a form does not carry is kept rather than written empty, so a save can never quietly erase a value you set earlier.</p>
+
+  <h3>The free tier</h3>
+  <p>The free plan is the one an account with no subscription sits on. It is found by its <b>Free tier</b> switch or by a price of zero, not by its name or its slug, so you can rename it.</p>
+  <p>Take it off sale (untick <b>On sale</b>) and it disappears from the pricing page while still applying to every account with no subscription. Its <b>AI runs per day</b> keeps working, and so does the tool list it unlocks.</p>
+  <p>A free plan has no saving to advertise: with a monthly price of zero there is nothing to take a percentage of, so the form shows no percentage for it.</p>
+
+  <h3 id="plan-savings">Savings and prices</h3>
+  <p>The pricing page prints a <b>Save</b> badge next to the six month and the twelve month period. That badge is worked out from the prices themselves, not from a number typed somewhere else:</p>
+  <ul>
+    <li>Six months saves <code>1 − price(6) ÷ (6 × monthly)</code>, and twelve months the same with twelve in place of six.</li>
+    <li>The badge sits above every card, so it shows the <b>smallest</b> saving among the plans on sale. A plan that gives nothing pulls the badge down to nothing instead of letting the page promise more than one card gives.</li>
+    <li>The percentage is always rounded <b>down</b> to a whole number. A price that saves 16.7% is advertised as 16%, so the badge never claims a saving the price does not give.</li>
+    <li>Money is rounded to the cent, and a percentage you type is turned into the amount that gives exactly that percentage: type 30% and the amount lands on the cent that reads back as 30.</li>
+  </ul>
+  <p>The <b>Saving badges on the pricing switch</b> box at the top of <b>Plans &amp; Prices</b> is where you type those percentages. Saving it rewrites the six month and twelve month amounts of every plan on sale, because one badge covers all of them. The monthly price is not touched.</p>
+  <p>The plan form does the same sum in the other direction: change an amount and the percentage beside it follows, with the arithmetic written underneath (<code>12 × 9.00 = 108.00 · 30% off = 75.60</code>) so you can check it before saving. The server repeats the sum on save, so a price sent by the browser can never leave a badge claiming a saving it does not give.</p>
+
+  <h3>What happens to a running subscription</h3>
+  <p>A price is never edited in place. Changing an amount writes a <b>new price row</b> for that period and leaves the old one where it is, because a running subscription is attached to the old row and to its own price in Stripe. Nothing a subscriber already pays changes when you edit a plan.</p>
+  <p>From then on: a new buyer pays the new amount, and a running subscription moves to it at its next renewal, which the nightly <code>billing:sync-prices</code> job handles without proration. PayPal cannot change the price of a running subscription, so a PayPal subscriber whose plan price moved is flagged to end at the period they paid for and can restart at the new price.</p>
+  <p>Saving a plan whose amounts have not changed writes no new price row and creates no new Stripe price.</p>
+</section>
+
+<section id="payments" data-group="billing">
+  <h2>Payments and gateways</h2>
+  <p class="lead-sm">Two gateways can take money: Stripe for cards, PayPal for its own checkout. Both are optional, and the site works with neither.</p>
+  <p><b>Admin → Payment Gateway</b> holds the connections and the switches that decide what the site sells.</p>
+
+  <h3>The general tab</h3>
+  <ul>
+    <li><b>Sell subscriptions</b>: the master switch. Off means no plan can be bought and no AI allowance is applied.</li>
+    <li><b>Guest access</b>: whether a visitor without an account may use the tools.</li>
+    <li><b>Stripe Tax</b>: turn it on only after Stripe Tax is configured in your Stripe dashboard. The checkout then asks for a billing address and adds the tax it works out.</li>
+    <li><b>Currency</b>: the three-letter code the prices are shown and charged in. There is no conversion, whatever country the buyer is in.</li>
+  </ul>
+
+  <h3>Connect Stripe</h3>
+  <p>The page walks you through it in three steps and tells you where each value sits in the Stripe dashboard. You paste the secret key, the publishable key and the webhook signing secret into the wizard, and nothing else. Card details never touch your server: the checkout uses Stripe's own form, so the site never sees a card number.</p>
+
+  <h3>Connect PayPal</h3>
+  <p>The same three-step wizard: check whether the PayPal dashboard is in Sandbox or Live, create the webhook at the address the page shows, then paste the Client ID and the Secret. The page lists the webhook events to subscribe to; copy them from there rather than from memory.</p>
+
+  <h3>Sign in with Google</h3>
+  <p>Optional. Add an OAuth client of type <i>Web application</i> and paste the Client ID and Client secret the page asks for, with the redirect address it shows. Visitors can then create an account or sign in with Google.</p>
+
+  <p>Each connection has a test button and a disconnect button. Disconnecting stops new payments; subscriptions already sold stay in your subscribers list.</p>
+
+  <h3 id="checkout">Checkout</h3>
+  <p>A visitor picks a period on <a href="#plans">the pricing page</a>, picks a plan and lands on the checkout. It shows the plan, the period, what is charged today, when the next charge comes and whether tax is included, then offers the gateways you have connected.</p>
+  <p>An account is needed to buy: the checkout asks a visitor to sign in or create one first, and brings them back to the same plan and period afterwards.</p>
+
+  <h3 id="account">What a subscriber sees</h3>
+  <p>Under <b>Billing</b> a signed-in customer sees the plan they are on, its price, the gateway, the next renewal date and, if they have cancelled, the date their access ends. From there they can:</p>
+  <ul>
+    <li><b>Cancel</b>: access continues to the end of the period already paid for.</li>
+    <li><b>Resume</b>: undo a cancellation before that date.</li>
+    <li><b>Change the card</b>: opens the Stripe billing portal. A PayPal subscription is managed in PayPal.</li>
+  </ul>
+  <p>If you change the price of a plan someone is on, their billing page says so before the next renewal, instead of the new amount arriving as a surprise on a statement.</p>
+
+  <h3 id="subscribers">Subscribers</h3>
+  <p><b>Admin → Subscribers</b> lists everyone who has ever subscribed, with their plan, gateway, start date, renewal date and what they pay. Search by name or email, and filter by gateway or by state. Opening a subscriber shows their subscription and lets you cancel it.</p>
+
+  <h3 id="transactions">Transactions</h3>
+  <p><b>Admin → Transactions</b> lists every payment the gateways reported, newest first, with the payer, the amount and the plan. Filter by gateway, status or date range, and export the result as CSV.</p>
+  <p>Refunds are issued in Stripe or PayPal, not here. Once the gateway reports the refund, the transaction shows it.</p>
+
+  <h3 id="billing-off">With payments switched off</h3>
+  <p>With <b>Sell subscriptions</b> off the pricing page still shows your plans, but the buttons say the plan is not on sale, and no daily AI allowance is applied to anyone: every account gets the same treatment. Turn it back on and the allowances return as the plans describe them.</p>
+  <p>If the switch is on but no gateway is connected, the page says payments are not set up yet instead of offering a button that cannot work.</p>
 </section>
 
 <section id="tools" data-group="tools">
@@ -463,6 +593,34 @@
     <li><b>Supadata.</b> Free plan: 100 credits a month, which is 100 transcripts.</li>
   </ul>
   <div class="note"><b>These numbers move</b><p>The free-tier numbers above were checked in December 2026 on the providers' own pricing pages. Providers change limits without notice, so check the pricing page before you promise a monthly cost.</p></div>
+</section>
+
+<section id="ai-limits" data-group="tools">
+  <h2>AI limits</h2>
+  <p class="lead-sm">Every AI call costs you money at the provider, so the site can cap them. Three caps exist, and they are counted separately.</p>
+
+  <h3>Per plan, per day</h3>
+  <p>Each plan carries <b>AI runs per day</b>, on the plan form. An account gets its own plan's number, counted per account per day, and <code>0</code> means no cap for that plan.</p>
+  <p>An account with no subscription sits on the free tier, so the free plan's number is what applies to it. That is why the free plan is worth keeping even when you hide it from the pricing page: take it off sale and its allowance still applies, it just stops being a card.</p>
+  <p>If no plan carries the free tier and no plan costs zero, an account with no subscription has no daily cap at all. Keep one free row if you want everyone to have a limit.</p>
+
+  <h3>Guests, per day and per minute</h3>
+  <p>A visitor without an account gets <b>Guest requests / day (per IP)</b> from <b>Admin → AI Settings</b>, three by default, counted per IP address rather than per browser, and never more than three requests a minute. Clearing cookies does not hand out a fresh allowance.</p>
+
+  <h3>The site-wide cap</h3>
+  <p><b>Global requests / day</b>, also in <b>AI Settings</b>, counts every successful AI call on the site. Once the day reaches it, every AI tool stops for everyone until tomorrow. <code>0</code> switches it off.</p>
+
+  <h3>Require login</h3>
+  <p>Tick <b>Require login to use API-based AI tools</b> and a visitor without an account is refused before any provider is called. This is the bluntest way to stop anonymous traffic from spending your credit.</p>
+
+  <h3>Saved but not enforced</h3>
+  <p>Three fields look like limits and do not stop anything today. They are kept for later, and the site does not use them:</p>
+  <ul>
+    <li><b>User requests / day</b> in AI Settings. The plan's own number is what applies, so this one changes nothing.</li>
+    <li><b>Require captcha before each AI request</b> in AI Settings. The switch saves, and no challenge is shown.</li>
+    <li>The daily limit field on <b>Admin → Tools</b>. Nothing reads it.</li>
+  </ul>
+  <p>When a limit refuses a request, the visitor is told in their own language how many they get and what raises it, instead of a bare "too many attempts".</p>
 </section>
 
 <section id="ai-text-tools" data-group="text">
@@ -849,6 +1007,10 @@
     <tr><td><code>/page/{slug}</code></td><td>Custom pages</td></tr>
     <tr><td><code>/sitemap</code></td><td>Sitemap page</td></tr>
     <tr><td><code>/ads.txt</code></td><td>Ads.txt file</td></tr>
+    <tr><td><code>/pricing</code></td><td>Plans and prices. <code>?period=6</code> opens it on that billing period</td></tr>
+    <tr><td><code>/pricing/{plan}/continue</code></td><td>Checkout for one plan</td></tr>
+    <tr><td><code>/billing</code></td><td>A customer's own plan, renewal and cancellation</td></tr>
+    <tr><td><code>/auth/google</code></td><td>Sign in with Google, when it is connected</td></tr>
     </tbody>
   </table></div>
   <h3>Admin</h3>
@@ -862,6 +1024,9 @@
     <tr><td><code>/admin/ads</code></td><td>Ads</td></tr>
     <tr><td><code>/admin/custom-scripts</code></td><td>Custom scripts</td></tr>
     <tr><td><code>/admin/tools/...</code></td><td>Tool manager</td></tr>
+    <tr><td><code>/admin/ai</code>, <code>/admin/ai/usage</code></td><td>AI settings and AI usage</td></tr>
+    <tr><td><code>/admin/plans</code></td><td>Plans and prices</td></tr>
+    <tr><td><code>/admin/payments</code></td><td>Gateways, subscribers, transactions</td></tr>
     </tbody>
   </table></div>
 </section>

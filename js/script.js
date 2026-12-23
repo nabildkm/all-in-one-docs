@@ -67,6 +67,7 @@
   var GROUPS = {
     start: 'Get started',
     admin: 'Admin panel',
+    billing: 'Plans & payments',
     tools: 'Tools',
     text: 'AI text tools',
     files: 'AI files and voice',
