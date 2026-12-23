@@ -375,7 +375,8 @@
     <li><b>Name and tagline</b>: what the card says, in English, and the same two lines in Arabic and French if you fill them in. A language you leave empty falls back to the English text.</li>
     <li><b>A price per billing period</b>: one month, three months, six months and twelve months. A period you leave empty is simply not sold for that plan, and the card says so when a visitor picks it.</li>
     <li><b>The tools it unlocks</b>: tick the tools one by one, or tick <b>Every tool</b> to include the ones you add later.</li>
-    <li><b>AI runs per day</b>: the allowance the plan gives each account, described in <a href="#ai-limits">AI limits</a>.</li>
+    <li><b>Points per month</b>: the allowance the plan gives each account for the calendar month, and the figure the pricing ladder is built on. See <a href="#ai-limits">AI limits</a>.</li>
+    <li><b>Requests per minute</b>: how fast one account may fire runs. A guard against bursts, not a feature to sell.</li>
     <li><b>Free tier</b>: the plan an account with no subscription sits on. One plan should carry it.</li>
     <li><b>On sale</b> and <b>Featured</b>: whether the card appears on the pricing page, and whether it is the one drawn with the emphasis.</li>
   </ul>
@@ -394,7 +395,8 @@
     <tr><td>What the plan includes</td><td>The bullet list on the card, one line per bullet.</td></tr>
     <tr><td>Name, tagline, features and button in Arabic and French</td><td>The same card in the other two languages. A field you leave empty falls back to English.</td></tr>
     <tr><td>Tools this plan unlocks</td><td>The tools the plan opens, or <b>Every tool</b>.</td></tr>
-    <tr><td>AI runs per day</td><td>The daily AI allowance for an account on this plan. <code>0</code> means no cap.</td></tr>
+    <tr><td>Points per month</td><td>The month's allowance for an account on this plan. <code>0</code> means no cap. The form shows what it works out to in points per dollar and in images a month, so a bigger plan that gives less per dollar is visible before you save it.</td></tr>
+    <tr><td>Requests per minute</td><td>How many runs one account may start in a minute. Ten is plenty for a person and still stops a script.</td></tr>
     <tr><td>Free trial days</td><td>Days before the first charge. <code>0</code> means no trial.</td></tr>
     <tr><td>Order</td><td>Where the card sits on the pricing page.</td></tr>
     <tr><td>On sale, Free tier, Featured</td><td>The three switches described above.</td></tr>
@@ -404,7 +406,7 @@
 
   <h3>The free tier</h3>
   <p>The free plan is the one an account with no subscription sits on. It is found by its <b>Free tier</b> switch or by a price of zero, not by its name or its slug, so you can rename it.</p>
-  <p>Take it off sale (untick <b>On sale</b>) and it disappears from the pricing page while still applying to every account with no subscription. Its <b>AI runs per day</b> keeps working, and so does the tool list it unlocks.</p>
+  <p>Take it off sale (untick <b>On sale</b>) and it disappears from the pricing page while still applying to every account with no subscription. Its <b>points per month</b> keep working, and so does the tool list it unlocks.</p>
   <p>A free plan has no saving to advertise: with a monthly price of zero there is nothing to take a percentage of, so the form shows no percentage for it.</p>
 
   <h3 id="plan-savings">Savings and prices</h3>
@@ -597,15 +599,30 @@
 
 <section id="ai-limits" data-group="tools">
   <h2>AI limits</h2>
-  <p class="lead-sm">Every AI call costs you money at the provider, so the site can cap them. Three caps exist, and they are counted separately.</p>
+  <p class="lead-sm">Every run costs you money at the provider, and an image costs several times what a text answer does. The site prices runs in points, so the allowance a plan gives matches what that plan costs you to serve.</p>
 
-  <h3>Per plan, per day</h3>
-  <p>Each plan carries <b>AI runs per day</b>, on the plan form. An account gets its own plan's number, counted per account per day, and <code>0</code> means no cap for that plan.</p>
-  <p>An account with no subscription sits on the free tier, so the free plan's number is what applies to it. That is why the free plan is worth keeping even when you hide it from the pricing page: take it off sale and its allowance still applies, it just stops being a card.</p>
-  <p>If no plan carries the free tier and no plan costs zero, an account with no subscription has no daily cap at all. Keep one free row if you want everyone to have a limit.</p>
+  <h3>What a run costs</h3>
+  <p>A run that only touches text or data costs <b>one point</b>: the AI writing tools, the link shortener, the QR code generator. A run that processes an image costs <b>five points</b>: the image resizer and the other image tools, the AI image generator, the upscaler, the background remover, image to text and image to prompt.</p>
+  <p>The cost of each tool lives in one map in the code, so changing what a tool costs is one line rather than a hunt through the controllers.</p>
 
-  <h3>Guests, per day and per minute</h3>
-  <p>A visitor without an account gets <b>Guest requests / day (per IP)</b> from <b>Admin → AI Settings</b>, three by default, counted per IP address rather than per browser, and never more than three requests a minute. Clearing cookies does not hand out a fresh allowance.</p>
+  <h3>Per plan, per month</h3>
+  <p>Each plan carries <b>Points per month</b>. An account spends its plan's points as it works, and <code>0</code> means no cap for that plan.</p>
+  <p>The four plans are built as a ladder: 150 points on the free plan, 4,500 on Basic, 12,000 on Advanced and 24,000 on Professional. In points per dollar that is 500, about 630 and about 830 - so the bigger plan is a better buy per dollar, not only a bigger bill. At five points an image, the free plan is about thirty images a month, which is enough to try the tools and not enough to run a business on them.</p>
+  <p>An account with no subscription sits on the free tier, so the free plan's points are what apply to it. That is why the free plan is worth keeping even when you hide it from the pricing page: take it off sale and its allowance still applies, it just stops being a card.</p>
+  <p>If no plan carries the free tier and no plan costs zero, an account with no subscription has no allowance at all - unlimited. Keep one free row if you want everyone to have a limit.</p>
+
+  <h3>The ledger and the reset</h3>
+  <p>Every run is written down: the account, the tool, the points it cost and the month it belongs to. The count therefore survives a restart, and both the customer's <b>Billing</b> page and the account page in the panel show what has been used against the allowance and when it comes back.</p>
+  <p>The allowance resets at the start of each <b>calendar month</b>, in the site's own timezone - <code>UTC</code> unless you change <code>timezone</code> in <code>config/app.php</code>. Nothing has to run for the reset: the month is part of what a ledger row records, so last month's rows simply stop counting.</p>
+
+  <h3>When the points run out</h3>
+  <p>A run is refused before it starts, and the answer names the cost, what is left and the day the points come back, in the reader's language. A run that fails for any other reason costs nothing: the points are written before the run and taken back if it does not succeed, so a result that reaches the visitor is always counted.</p>
+
+  <h3>The per-minute cap</h3>
+  <p>Each plan also carries <b>Requests per minute</b>: ten on the free plan and sixty on a paid one. It is a guard against a script, not a selling point, and it applies to every run whether or not the plan has a points cap.</p>
+
+  <h3>Guests</h3>
+  <p>A visitor without an account is not charged points. Guests keep their own allowance, counted per IP address: <b>Guest requests / day (per IP)</b> from <b>Admin → AI Settings</b>, three by default, and never more than three requests a minute. Clearing cookies does not hand out a fresh allowance.</p>
 
   <h3>The site-wide cap</h3>
   <p><b>Global requests / day</b>, also in <b>AI Settings</b>, counts every successful AI call on the site. Once the day reaches it, every AI tool stops for everyone until tomorrow. <code>0</code> switches it off.</p>
@@ -614,13 +631,13 @@
   <p>Tick <b>Require login to use API-based AI tools</b> and a visitor without an account is refused before any provider is called. This is the bluntest way to stop anonymous traffic from spending your credit.</p>
 
   <h3>Saved but not enforced</h3>
-  <p>Three fields look like limits and do not stop anything today. They are kept for later, and the site does not use them:</p>
+  <p>Two fields look like limits and do not stop anything today. They are kept for later, and the site does not use them:</p>
   <ul>
-    <li><b>User requests / day</b> in AI Settings. The plan's own number is what applies, so this one changes nothing.</li>
+    <li><b>User requests / day</b> in AI Settings. The plan's points are what apply, so this one changes nothing.</li>
     <li><b>Require captcha before each AI request</b> in AI Settings. The switch saves, and no challenge is shown.</li>
     <li>The daily limit field on <b>Admin → Tools</b>. Nothing reads it.</li>
   </ul>
-  <p>When a limit refuses a request, the visitor is told in their own language how many they get and what raises it, instead of a bare "too many attempts".</p>
+  <p>When a limit refuses a request, the visitor is told in their own language what happened and what raises it, instead of a bare "too many attempts".</p>
 </section>
 
 <section id="ai-text-tools" data-group="text">
