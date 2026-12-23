@@ -603,13 +603,23 @@
 
   <h3>What a run costs</h3>
   <p>A run that only touches text or data costs <b>one point</b>: the AI writing tools, the link shortener, the QR code generator. A run that processes an image costs <b>five points</b>: the image resizer and the other image tools, the AI image generator, the upscaler, the background remover, image to text and image to prompt.</p>
-  <p>The cost of each tool lives in one map in the code, so changing what a tool costs is one line rather than a hunt through the controllers.</p>
+  <p>Each tool's cost is a setting, not a line of code: <b>Admin &rarr; Points</b> lists every tool with its slug and a points field, and saving there is used by the next run, with no deploy. A tool added later appears on that screen on its own, at one point, until you price it.</p>
+  <p>The defaults above are the fallback: a tool with no price saved uses them, so the site keeps working even with an empty table.</p>
 
   <h3>Per plan, per month</h3>
   <p>Each plan carries <b>Points per month</b>. An account spends its plan's points as it works, and <code>0</code> means no cap for that plan.</p>
   <p>The four plans are built as a ladder: 150 points on the free plan, 4,500 on Basic, 12,000 on Advanced and 24,000 on Professional. In points per dollar that is 500, about 630 and about 830 - so the bigger plan is a better buy per dollar, not only a bigger bill. At five points an image, the free plan is about thirty images a month, which is enough to try the tools and not enough to run a business on them.</p>
   <p>An account with no subscription sits on the free tier, so the free plan's points are what apply to it. That is why the free plan is worth keeping even when you hide it from the pricing page: take it off sale and its allowance still applies, it just stops being a card.</p>
   <p>If no plan carries the free tier and no plan costs zero, an account with no subscription has no allowance at all - unlimited. Keep one free row if you want everyone to have a limit.</p>
+
+  <h3>The Points screen</h3>
+  <p><b>Admin &rarr; Points</b> is where the model is read and tuned, in three parts:</p>
+  <ul>
+    <li><b>What each tool costs</b> - every tool with its slug and a points field. A change applies to the next run, with no deploy. A run can also be charged under a name that is not a tool row - the image tools report <code>manage-images</code> for the whole group when a result is downloaded - and those names are listed and priced on the same screen, so no price you set is one the site never uses.</li>
+    <li><b>What each plan carries</b> - points a month, requests a minute, points per dollar and the images that buys, one row per plan, each linking to that plan's form. It is read-only here because those numbers belong to the plan.</li>
+    <li><b>Spent this month</b> - points used per account, the plan that account is on and what is left, heaviest first, with the month's total at the top.</li>
+  </ul>
+  <p>The guest allowance and the site-wide cap are not duplicated there: the screen links to <b>AI Settings</b>, where they already live.</p>
 
   <h3>The ledger and the reset</h3>
   <p>Every run is written down: the account, the tool, the points it cost and the month it belongs to. The count therefore survives a restart, and both the customer's <b>Billing</b> page and the account page in the panel show what has been used against the allowance and when it comes back.</p>
