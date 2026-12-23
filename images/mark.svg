@@ -1,7 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="All In One">
   <title>All In One</title>
   <rect width="64" height="64" rx="15" fill="#0A0A0A"/>
-  <rect x="14.0" y="14.0" width="36.0" height="36.0" rx="9.0" fill="#FFFFFF"/>
-  <rect x="20.0" y="20.0" width="24.0" height="24.0" rx="6.0" fill="#0A0A0A"/>
-  <rect x="26.0" y="26.0" width="12.0" height="12.0" rx="3.0" fill="#FFFFFF"/>
+  <line x1="32.0" y1="32.0" x2="47.203" y2="47.203" stroke="#FFFFFF" stroke-width="5.750" stroke-linecap="round"/>
+  <line x1="32.0" y1="32.0" x2="16.797" y2="47.203" stroke="#FFFFFF" stroke-width="5.750" stroke-linecap="round"/>
+  <line x1="32.0" y1="32.0" x2="16.797" y2="16.797" stroke="#FFFFFF" stroke-width="5.750" stroke-linecap="round"/>
+  <line x1="32.0" y1="32.0" x2="47.203" y2="16.797" stroke="#FFFFFF" stroke-width="5.750" stroke-linecap="round"/>
+  <line x1="32.0" y1="32.0" x2="49.000" y2="32.000" stroke="#FFFFFF" stroke-width="5.750" stroke-linecap="round"/>
+  <line x1="32.0" y1="32.0" x2="32.000" y2="49.000" stroke="#FFFFFF" stroke-width="5.750" stroke-linecap="round"/>
+  <line x1="32.0" y1="32.0" x2="15.000" y2="32.000" stroke="#FFFFFF" stroke-width="5.750" stroke-linecap="round"/>
+  <line x1="32.0" y1="32.0" x2="32.000" y2="15.000" stroke="#FFFFFF" stroke-width="5.750" stroke-linecap="round"/>
 </svg>
