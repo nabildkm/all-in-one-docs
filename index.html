@@ -124,7 +124,7 @@
     <li><b>Tool manager:</b> enable, disable, edit and reorder each tool.</li>
     <li><b>Blog and custom pages</b> for SEO and legal content.</li>
     <li><b>Ads management</b> and an editable <code>ads.txt</code>.</li>
-    <li><b>Plans and subscriptions</b> through Stripe and PayPal, with a free tier, a customer billing page and a daily AI allowance per plan.</li>
+    <li><b>Plans and subscriptions</b> through Stripe and PayPal, with a free tier, a customer billing page and a points allowance per plan.</li>
     <li><b>Custom scripts</b> for analytics and other head/body code.</li>
     <li><b>Web installer</b> with a step-by-step wizard.</li>
     <li><b>Light and dark theme</b>, responsive layout, sitemap page.</li>
@@ -433,14 +433,18 @@
   <p><b>Admin → Payment Gateway</b> holds the two connections.</p>
 
   <h3>What the page no longer sets</h3>
-  <p>The <b>General</b> card is gone from this page. The four settings it carried are no longer editable in the panel:</p>
+  <p>The <b>General</b> card is gone from this page. The four settings it carried no longer have a switch or a field of their own:</p>
   <ul>
-    <li><b>Sell subscriptions</b>: the master switch. Off means no plan can be bought and no AI allowance is applied.</li>
+    <li><b>Sell subscriptions</b>: whether the site sells plans at all. Off means no plan can be bought and no AI allowance is applied.</li>
     <li><b>Let visitors use the tools without an account</b>: guest access.</li>
     <li><b>Calculate tax with Stripe Tax</b>: with it on, the checkout asks for a billing address and adds the tax Stripe works out. Stripe Tax has to be set up in your Stripe dashboard for that to come out right.</li>
     <li><b>Currency</b>: the three-letter code the prices are shown and charged in. There is no conversion, whatever country the buyer is in.</li>
   </ul>
-  <p>Nothing in the panel changes them now. The values the install was using when the card came out stay in effect: the same master switch, the same guest rule, the same tax setting and the same currency. Changing one of them means editing the install's settings, not the panel. If you are reading this before you buy, that is the thing to know: these four are set in the install, and the panel shows no switch for them.</p>
+  <p>Nothing in the panel changes guest access, Stripe Tax or the currency now: the values the install was using when the card came out stay in effect, and changing one means editing the install's settings, not the panel. Subscriptions are the exception, and the next part covers them. If you are reading this before you buy, that is the thing to know: guest access, tax and currency are set in the install, and the panel shows no switch for them.</p>
+
+  <h3>Switching subscriptions on</h3>
+  <p>There is no switch for it. Saving a Stripe or PayPal key switches subscriptions on, so connecting a gateway on this page is how the site starts selling your plans.</p>
+  <p>While subscriptions are off, a banner says so on the <b>Dashboard</b> and on <b>Plans &amp; Prices</b>, and its link, <b>Connect Stripe or PayPal</b>, opens the gateway page. In Arabic the banner reads <span dir="rtl" lang="ar">حفظ مفتاح Stripe أو PayPal يشغّلها</span> and the link <span dir="rtl" lang="ar">اربط Stripe أو PayPal</span>. In French they read Enregistrer une clé Stripe ou PayPal les active, and Connecter Stripe ou PayPal.</p>
 
   <h3>Connect Stripe</h3>
   <p>The page walks you through it in three steps and tells you where each value sits in the Stripe dashboard. You paste the secret key, the publishable key and the webhook signing secret into the wizard, and nothing else. Card details never touch your server: the checkout uses Stripe's own form, so the site never sees a card number.</p>
@@ -451,8 +455,9 @@
   <h3>Sign in with Google</h3>
   <p>Optional. Add an OAuth client of type <i>Web application</i> and paste the Client ID and Client secret the page asks for, with the redirect address it shows. Visitors can then create an account or sign in with Google.</p>
 
-  <p>Each connection has a test button. Next to the gateway name and the line that says which mode it is in, each card carries a <b>Disconnect</b> button. Disconnecting asks you to confirm first. It then removes the keys that gateway has stored for the mode the card is showing, and puts the card back to its connect form so you can paste new ones. Disconnecting stops new payments through that gateway; subscriptions already sold stay in your subscribers list.</p>
+  <p>Each connection has a test button. On the Stripe and PayPal cards the <b>Disconnect</b> button sits next to the gateway name and the line that says which mode it is in. Disconnecting asks you to confirm first. It then removes the keys that gateway has stored for the mode the card is showing, and puts the card back to its connect form so you can paste new ones. Disconnecting stops new payments through that gateway; subscriptions already sold stay in your subscribers list.</p>
   <p>If subscriptions are on and the gateway you are disconnecting is the one that charges them, the confirmation says so before anything is removed.</p>
+  <p>The <b>Sign in with Google</b> card has a Disconnect of its own, with the same confirmation.</p>
 
   <h3 id="checkout">Checkout</h3>
   <p>A visitor picks a period on <a href="#plans">the pricing page</a>, picks a plan and lands on the checkout. It shows the plan, the period, what is charged today, when the next charge comes and whether tax is included, then offers the gateways you have connected.</p>
@@ -475,9 +480,9 @@
   <p>Refunds are issued in Stripe or PayPal, not here. Once the gateway reports the refund, the transaction shows it.</p>
 
   <h3 id="billing-off">With payments switched off</h3>
-  <p>With <b>Sell subscriptions</b> off the pricing page still shows your plans, but the buttons say the plan is not on sale, and no daily AI allowance is applied to anyone: every account gets the same treatment. With it back on, the allowances return as the plans describe them.</p>
-  <p>If the switch is on but no gateway is connected, the page says payments are not set up yet instead of offering a button that cannot work.</p>
-  <p>Neither of those is a switch in the panel any more. The <b>General</b> card is gone from the Payment Gateway page, so an install runs on the values it was set up with, and changing one means editing the install's settings.</p>
+  <p>With <b>Sell subscriptions</b> off the pricing page still shows your plans, but the buttons say the plan is not on sale, and no points allowance is applied to anyone: every account gets the same treatment. With it back on, the allowances return as the plans describe them.</p>
+  <p>If subscriptions are on but no gateway is connected, the page says payments are not set up yet instead of offering a button that cannot work.</p>
+  <p>Selling is not a switch in the panel any more. Saving a Stripe or PayPal key on the gateway page is what switches subscriptions on, and the banner on the Dashboard and on Plans &amp; Prices says so while they are off.</p>
 </section>
 
 <section id="tools" data-group="tools">
